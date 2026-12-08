@@ -12,7 +12,7 @@ const navLinkClassName =
 
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur">
+    <header className="sticky top-0 z-40 border-b border-border bg-background">
       <div className="bg-foreground text-background">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-2 px-4 py-2 sm:justify-between sm:px-6">
           <p className="flex items-center gap-2 text-xs font-bold tracking-[0.14em] uppercase sm:text-sm">
