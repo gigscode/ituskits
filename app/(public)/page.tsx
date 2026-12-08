@@ -1,15 +1,11 @@
 import type { Metadata } from 'next'
 import { CommunityPanel } from '@/components/community-panel'
-import { FeaturedEpisode } from '@/components/featured-episode'
+import { HeroSection } from '@/components/home/hero-section'
 import { PartnershipCallout } from '@/components/home/partnership-callout'
 import { ShopSection } from '@/components/home/shop-section'
 import { WhySection } from '@/components/home/why-section'
 import { JsonLd } from '@/components/json-ld'
 import { PlatformFeeds } from '@/components/platform-feeds'
-import { HeroSection } from '@/components/home/hero-section'
-import {
-  getFeaturedEpisode,
-} from '@/lib/content/queries'
 import { absoluteUrl, siteConfig } from '@/lib/site-config'
 
 export const metadata: Metadata = {
@@ -19,15 +15,10 @@ export const metadata: Metadata = {
 }
 
 export default function HomePage() {
-  const featuredEpisode = getFeaturedEpisode()
-
   return (
     <main id="main" className="flex flex-col">
-      <HeroSection featuredEpisodeHref={featuredEpisode ? `/episodes/${featuredEpisode.slug}` : '/episodes'} />
+      <HeroSection />
       <PlatformFeeds />
-      {featuredEpisode ? (
-        <FeaturedEpisode episode={featuredEpisode} eyebrow="Featured story" headingId="latest-episode-heading" />
-      ) : null}
       <ShopSection />
       <WhySection />
       <section className="mx-auto w-full max-w-6xl px-4 py-14 sm:px-6 md:py-20">

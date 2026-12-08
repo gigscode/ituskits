@@ -1,7 +1,11 @@
 import Image from 'next/image'
 import { SectionHeading } from '@/components/section-heading'
 
-const highlights = ['Animated wisdom hacks', 'Nigerian Pidgin + subtitles', 'Built for real life']
+const highlights = [
+  { label: 'Animated wisdom hacks', className: 'bg-[#FFBA38] text-[#2C1A12]' },
+  { label: 'Nigerian Pidgin + subtitles', className: 'bg-[#E86A58] text-[#FAF5EE]' },
+  { label: 'Built for real life', className: 'bg-[#CFEFE0] text-[#173A2B]' },
+]
 
 export function WhySection() {
   return (
@@ -26,16 +30,16 @@ export function WhySection() {
           <ul className="flex flex-wrap gap-2.5">
             {highlights.map((item) => (
               <li
-                key={item}
-                className="rounded-full border border-border bg-card px-4 py-2 text-sm font-semibold text-foreground"
+                key={item.label}
+                className={`rounded-full px-4 py-2 text-sm font-bold shadow-xs transition-transform duration-300 hover:-translate-y-0.5 ${item.className}`}
               >
-                {item}
+                {item.label}
               </li>
             ))}
           </ul>
         </div>
 
-        <div className="relative aspect-video overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
+        <div className="relative aspect-video overflow-hidden rounded-[34px_16px_38px_16px] border border-border bg-card shadow-md">
           <Image
             src="/images/editorial/story-studio.jpg"
             alt="ITU SKITS animation studio desk with storyboard frames, drawing tablet, film reel and microphone"

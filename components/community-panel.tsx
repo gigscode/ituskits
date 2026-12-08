@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { CreativeBlob } from '@/components/creative-blob'
 import { NewsletterForm } from '@/components/newsletter-form'
 import { SectionHeading } from '@/components/section-heading'
 import { SocialLinks } from '@/components/social-links'
@@ -16,9 +17,14 @@ export function CommunityPanel({ headingId, eyebrow, title, description }: Commu
   return (
     <section
       aria-labelledby={headingId}
-      className="grid gap-10 rounded-lg border border-border bg-card p-6 sm:p-10 md:grid-cols-2 md:items-start"
+      className="group relative grid gap-10 overflow-hidden rounded-[36px_16px_32px_18px] border border-border bg-[#F3DFCE] p-6 shadow-sm sm:p-10 md:grid-cols-2 md:items-start"
     >
-      <div className="flex flex-col gap-6">
+      <CreativeBlob
+        variant={2}
+        className="absolute -bottom-16 -left-12 size-52 text-[#FFBA38]/40"
+        accentClassName="fill-[#E86A58]"
+      />
+      <div className="relative flex flex-col gap-6">
         <SectionHeading as="h2" id={headingId} eyebrow={eyebrow} title={title} description={description} />
         {siteConfig.whatsappCommunityUrl ? (
           <div>
@@ -38,7 +44,7 @@ export function CommunityPanel({ headingId, eyebrow, title, description }: Commu
           <SocialLinks />
         </div>
       </div>
-      <div className="flex flex-col gap-4">
+      <div className="relative flex flex-col gap-4 rounded-[24px_12px_28px_14px] border border-border bg-card p-6 shadow-xs">
         <NewsletterForm />
         <p className="text-sm text-muted-foreground">
           Read how we handle your details in the{' '}

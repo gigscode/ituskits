@@ -2,10 +2,9 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { Artwork } from '@/components/artwork'
-import { EmptyState } from '@/components/empty-state'
-import { EpisodeCard } from '@/components/episode-card'
 import { SectionHeading } from '@/components/section-heading'
-import { getCharacterBySlug, getCharacters, getEpisodesForCharacter } from '@/lib/content/queries'
+import { SocialLinks } from '@/components/social-links'
+import { getCharacterBySlug, getCharacters } from '@/lib/content/queries'
 
 type CharacterPageProps = {
   params: Promise<{ slug: string }>
@@ -20,7 +19,7 @@ export async function generateMetadata({ params }: CharacterPageProps): Promise<
   const character = getCharacterBySlug(slug)
   if (!character) return { title: 'Character not found' }
 
-  const description = `${character.name}, ${character.role.toLowerCase()}. Watch ${character.name} in ITU SKITS episodes.`
+  const description = `${character.name}, ${character.role.toLowerCase()}. Watch ${character.name} on ITU SKITS.`
   return {
     title: character.name,
     description,
@@ -34,7 +33,6 @@ export default async function CharacterPage({ params }: CharacterPageProps) {
   const character = getCharacterBySlug(slug)
   if (!character) notFound()
 
-  const appearances = getEpisodesForCharacter(character.slug)
   const profileDetails = [
     { label: 'Introduction', value: character.introduction },
     { label: 'Personality', value: character.personality },
@@ -74,29 +72,16 @@ export default async function CharacterPage({ params }: CharacterPageProps) {
             </dl>
           ) : (
             <p className="text-xl leading-[1.7] text-pretty text-foreground/85">
-              The full profile for {character.name} is being prepared. Episodes featuring {character.name} are listed below.
+              The full profile for {character.name} is being prepared. Watch {character.name} in action on our
+              official channels below.
             </p>
           )}
+          <div className="flex flex-col gap-3 pt-2">
+            <p className="text-sm font-semibold tracking-wider uppercase">Watch now</p>
+            <SocialLinks />
+          </div>
         </div>
       </div>
-
-      <section aria-labelledby="appearances-heading" className="flex flex-col gap-8">
-        <SectionHeading as="h2" id="appearances-heading" title={`${character.name} in episodes`} />
-        {appearances.length > 0 ? (
-          <ul className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-            {appearances.map((episode) => (
-              <li key={episode.slug}>
-                <EpisodeCard episode={episode} />
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <EmptyState
-            title="No episodes yet"
-            description={`${character.name} has no published episodes yet. Check back soon.`}
-          />
-        )}
-      </section>
     </main>
   )
 }

@@ -37,7 +37,7 @@ export default function ShopPage() {
         return (
           <section key={kind} aria-labelledby={`shop-${kind}`} className="flex flex-col gap-8">
             <div className="flex max-w-2xl flex-col gap-2">
-              <h2 id={`shop-${kind}`} className="font-display text-3xl font-bold tracking-tight text-foreground">
+              <h2 id={`shop-${kind}`} className="scroll-mt-24 font-display text-3xl font-bold tracking-tight text-foreground">
                 {productKindLabels[kind]}
               </h2>
               <p className="text-pretty text-lg leading-relaxed text-muted-foreground sm:text-xl">

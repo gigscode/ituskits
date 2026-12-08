@@ -18,14 +18,14 @@ export default function NotFound() {
         <p className="text-sm font-semibold tracking-[0.18em] uppercase">Error 404</p>
         <h1 className="font-display text-4xl font-extrabold text-balance sm:text-5xl">This page has wandered off.</h1>
         <p className="text-lg text-pretty text-foreground/85">
-          The link may be old or mistyped. Try the episode library or head back to the homepage.
+          The link may be old or mistyped. Explore the shop, characters, or head back to the homepage.
         </p>
         <div className="flex flex-col gap-3 sm:flex-row">
           <Link href="/" className={cn(buttonVariants({ size: 'lg' }), 'h-11 px-6 text-base')}>
             Back to homepage
           </Link>
-          <Link href="/episodes" className={cn(buttonVariants({ variant: 'outline', size: 'lg' }), 'h-11 px-6 text-base')}>
-            Browse episodes
+          <Link href="/shop" className={cn(buttonVariants({ variant: 'outline', size: 'lg' }), 'h-11 px-6 text-base')}>
+            Visit the shop
           </Link>
         </div>
       </main>

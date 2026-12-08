@@ -107,7 +107,7 @@ export function MobileMenu() {
         <div className="flex flex-col gap-5">
           <SocialLinks variant="spotlight" />
           <Link
-            href="/episodes"
+            href="/shop#shop-free-download"
             tabIndex={open ? 0 : -1}
             onClick={() => setOpen(false)}
             className={cn(
@@ -115,7 +115,7 @@ export function MobileMenu() {
               'h-14 w-full bg-foreground text-lg font-bold text-background hover:bg-foreground/90'
             )}
           >
-            Watch episodes
+            Freebies
           </Link>
           <p className="font-display text-2xl leading-tight font-extrabold text-foreground">{siteConfig.tagline}</p>
         </div>

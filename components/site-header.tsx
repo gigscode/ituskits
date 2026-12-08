@@ -50,10 +50,10 @@ export function SiteHeader() {
 
         <div className="flex items-center gap-2">
           <Link
-            href="/episodes"
+            href="/shop#shop-free-download"
             className={cn(buttonVariants({ size: 'lg' }), 'hidden h-10 px-4 sm:inline-flex')}
           >
-            Watch episodes
+            Freebies
           </Link>
           <MobileMenu />
         </div>

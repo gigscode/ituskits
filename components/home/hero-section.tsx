@@ -4,7 +4,7 @@ import { Artwork } from '@/components/artwork'
 import { buttonVariants } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 
-export function HeroSection({ featuredEpisodeHref }: { featuredEpisodeHref: string }) {
+export function HeroSection() {
   return (
     <section className="relative overflow-hidden border-b border-border">
       <div className="mx-auto grid max-w-6xl gap-12 px-4 py-14 sm:px-6 md:grid-cols-[1.1fr_0.9fr] md:items-center md:py-20 lg:py-28">
@@ -21,13 +21,13 @@ export function HeroSection({ featuredEpisodeHref }: { featuredEpisodeHref: stri
             relationships, and a life that wins.
           </p>
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-            <Link
-              href={featuredEpisodeHref}
+            <a
+              href="#platform-feeds-heading"
               className={cn(buttonVariants({ size: 'lg' }), 'h-12 gap-2 px-6 text-base')}
             >
               Watch Latest Episode
               <ArrowRight aria-hidden="true" />
-            </Link>
+            </a>
             <Link
               href="/characters"
               className={cn(buttonVariants({ variant: 'outline', size: 'lg' }), 'h-12 px-6 text-base')}
