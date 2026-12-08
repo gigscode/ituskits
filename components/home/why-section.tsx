@@ -1,33 +1,33 @@
 import Image from 'next/image'
 import { SectionHeading } from '@/components/section-heading'
 
-const highlights = ['Nigerian Pidgin dialogue', 'Clear English subtitles', 'Family & faith themes']
+const highlights = ['Animated wisdom hacks', 'Nigerian Pidgin + subtitles', 'Built for real life']
 
 export function WhySection() {
   return (
-    <section aria-labelledby="why-heading" className="border-y border-border bg-card/60">
+    <section aria-labelledby="why-heading" className="border-b border-border">
       <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-14 sm:px-6 md:grid-cols-[1.05fr_0.95fr] md:py-20">
         <div className="flex flex-col gap-6">
           <SectionHeading
             id="why-heading"
             eyebrow="Why ITU SKITS?"
-            title="Stories that feel familiar. Characters you won’t forget."
+            title="Stories that stick when big decisions show up."
           />
           <div className="flex flex-col gap-5 text-xl leading-[1.65] text-pretty text-foreground/85 sm:text-[22px]">
             <p>
-              ITU SKITS brings African experiences into entertaining animated stories: family, culture,
-              relationships, faith and the everyday situations people recognise from home.
+              Everyone wants clearer judgement, stronger relationships, and the confidence to grow without losing
+              who they are. ITU SKITS turns those real-life tensions into memorable animated stories.
             </p>
             <p>
-              The dialogue is written in Nigerian Pidgin, with clear English subtitles so the stories travel
-              to audiences around the world without losing their voice.
+              Told in expressive Nigerian Pidgin with clear English subtitles, every episode delivers practical
+              wisdom you actually remember and enjoy sharing.
             </p>
           </div>
           <ul className="flex flex-wrap gap-2.5">
             {highlights.map((item) => (
               <li
                 key={item}
-                className="rounded-full border border-border bg-background px-4 py-2 text-sm font-semibold text-foreground"
+                className="rounded-full border border-border bg-card px-4 py-2 text-sm font-semibold text-foreground"
               >
                 {item}
               </li>

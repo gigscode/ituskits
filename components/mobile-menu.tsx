@@ -1,5 +1,6 @@
 'use client'
 
+import Image from 'next/image'
 import Link from 'next/link'
 import { useEffect, useId, useState } from 'react'
 import { createPortal } from 'react-dom'
@@ -49,7 +50,21 @@ export function MobileMenu() {
       )}
     >
       <div className="mx-auto flex h-16 w-full max-w-6xl shrink-0 items-center justify-between px-4 sm:px-6">
-        <span className="font-display text-xl font-extrabold tracking-tight text-foreground">ITU SKITS</span>
+        <Link
+          href="/"
+          tabIndex={open ? 0 : -1}
+          onClick={() => setOpen(false)}
+          aria-label={`${siteConfig.name} home`}
+          className="inline-flex shrink-0 items-center rounded-lg bg-background/95 px-2 py-0.5 shadow-xs focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-foreground/50"
+        >
+          <Image
+            src="/ituSkits Logo.png"
+            alt={siteConfig.name}
+            width={979}
+            height={733}
+            className="h-11 w-auto object-contain"
+          />
+        </Link>
         <button
           type="button"
           onClick={() => setOpen(false)}

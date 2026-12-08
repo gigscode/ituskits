@@ -17,8 +17,7 @@ export function SiteHeader() {
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-2 sm:px-6">
           <p className="flex items-center gap-2 text-xs font-bold tracking-[0.14em] uppercase sm:text-sm">
             <span aria-hidden="true" className="inline-block size-2 shrink-0 rounded-full bg-accent" />
-            <span className="sm:hidden">Follow us</span>
-            <span className="hidden sm:inline">Watch &amp; follow us everywhere</span>
+            <span>Watch now</span>
           </p>
           <SocialLinks variant="topbar" />
         </div>

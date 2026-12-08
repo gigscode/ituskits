@@ -12,9 +12,9 @@ export function PartnershipCallout() {
         <div className="flex flex-col items-start gap-6">
           <SectionHeading
             id="partnership-callout-heading"
-            eyebrow="Business partnerships"
-            title="Let’s create something people will remember."
-            description="We work with brands and creative partners interested in bringing original African stories and characters to new audiences."
+            eyebrow="Brand partnerships"
+            title="Put your brand inside stories people actually finish."
+            description="Partner with ITU SKITS on sponsored animated episodes, licensing, creative campaigns, and merchandise built for high-trust audiences."
           />
           <Link
             href="/partnerships"

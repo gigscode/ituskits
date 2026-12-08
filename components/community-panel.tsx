@@ -34,7 +34,7 @@ export function CommunityPanel({ headingId, eyebrow, title, description }: Commu
           </div>
         ) : null}
         <div className="flex flex-col gap-3">
-          <p className="text-sm font-semibold tracking-wider uppercase">Follow the stories</p>
+          <p className="text-sm font-semibold tracking-wider uppercase">Watch now</p>
           <SocialLinks />
         </div>
       </div>

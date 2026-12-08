@@ -17,7 +17,8 @@ export function HeroSection({ featuredEpisodeHref }: { featuredEpisodeHref: stri
             Animated wisdom hacks.
           </h1>
           <p className="max-w-xl text-xl leading-relaxed text-pretty text-foreground/85 sm:text-2xl">
-            Meet the characters, stories and everyday wahala bringing African humour to the world.
+            Short animated stories packed with practical wisdom for people building better choices, stronger
+            relationships, and a life that wins.
           </p>
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
             <Link

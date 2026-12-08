@@ -1,71 +1,91 @@
+import { ArrowUpRight, Play } from 'lucide-react'
+import Link from 'next/link'
 import { SectionHeading } from '@/components/section-heading'
+import { buttonVariants } from '@/components/ui/button'
 import { siteConfig } from '@/lib/site-config'
+import { cn } from '@/lib/utils'
 
 const headingId = 'platform-feeds-heading'
 
-const followCards = [
-  { key: 'instagram', label: 'Instagram' },
-  { key: 'tiktok', label: 'TikTok' },
-] as const
-
 export function PlatformFeeds() {
-  const { youtube, facebook, instagram, tiktok } = siteConfig.social
+  const { youtube } = siteConfig.social
   const youtubeUploadsPlaylistId = siteConfig.youtubeChannelId.replace(/^UC/, 'UU')
   const youtubeEmbedUrl = `https://www.youtube-nocookie.com/embed/videoseries?list=${youtubeUploadsPlaylistId}`
-  const facebookEmbedUrl = `https://www.facebook.com/plugins/page.php?href=${encodeURIComponent(facebook)}&tabs=timeline&width=500&height=600&small_header=true&adapt_container_width=true&hide_cover=false&show_facepile=false`
-  const followUrls = { instagram, tiktok }
-  const hasFollowCards = followCards.some((card) => followUrls[card.key] !== '')
+
+  if (youtube === '') return null
 
   return (
-    <section aria-labelledby={headingId} className="flex flex-col gap-8">
-      <SectionHeading as="h2" id={headingId} eyebrow="Latest posts" title="Follow the stories" />
+    <section aria-labelledby={headingId} className="mx-auto flex w-full max-w-6xl flex-col gap-10 px-4 py-14 sm:px-6 md:py-20">
+      <SectionHeading
+        as="h2"
+        id={headingId}
+        eyebrow="Watch now"
+        title="Press play on the latest drops"
+        description="Catch the newest animated wisdom hacks directly on YouTube, then step inside the universe behind every story."
+      />
 
-      {youtube !== '' || facebook !== '' ? (
-        <div className="grid gap-6 lg:grid-cols-2">
-          {youtube !== '' ? (
-            <iframe
-              src={youtubeEmbedUrl}
-              title="Latest ITU SKITS videos on YouTube"
-              loading="lazy"
-              allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              allowFullScreen
-              className="aspect-video w-full rounded-lg border border-border bg-card"
-            />
-          ) : null}
-          {facebook !== '' ? (
-            <iframe
-              src={facebookEmbedUrl}
-              title="Latest ITU SKITS posts on Facebook"
-              loading="lazy"
-              allow="clipboard-write; encrypted-media; web-share"
-              className="h-[600px] w-full rounded-lg border border-border bg-card"
-            />
-          ) : null}
+      <div className="grid items-stretch gap-6 lg:grid-cols-[1.35fr_0.95fr]">
+        <div className="overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
+          <iframe
+            src={youtubeEmbedUrl}
+            title="Latest ITU SKITS videos on YouTube"
+            loading="lazy"
+            allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowFullScreen
+            className="aspect-video size-full"
+          />
         </div>
-      ) : null}
 
-      {hasFollowCards ? (
-        <ul className="grid gap-4 sm:grid-cols-2">
-          {followCards.map((card) =>
-            followUrls[card.key] !== '' ? (
-              <li key={card.key}>
-                <a
-                  href={followUrls[card.key]}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group flex items-center justify-between gap-4 rounded-lg border border-border bg-card p-5 transition-colors hover:border-primary focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
-                >
-                  <span className="text-lg font-semibold text-card-foreground">{card.label}</span>
-                  <span aria-hidden="true" className="text-sm font-semibold text-primary group-hover:underline">
-                    Follow
-                  </span>
-                  <span className="sr-only">(opens in a new tab)</span>
-                </a>
-              </li>
-            ) : null,
-          )}
-        </ul>
-      ) : null}
+        <aside className="relative flex flex-col justify-between gap-6 overflow-hidden rounded-2xl border border-border bg-foreground p-6 text-background shadow-sm sm:p-8">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-12 -right-12 size-44 rounded-full bg-primary/25"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -bottom-16 -left-10 size-40 rounded-full bg-accent/20"
+          />
+
+          <div className="relative flex flex-col gap-4">
+            <span className="inline-flex w-fit items-center gap-2 rounded-full bg-accent px-3.5 py-1 text-xs font-bold tracking-[0.14em] text-accent-foreground uppercase">
+              <Play className="size-3.5 fill-current" aria-hidden="true" />
+              Official channel
+            </span>
+            <h3 className="font-display text-3xl leading-tight font-extrabold text-balance">
+              New stories built for real life
+            </h3>
+            <p className="text-lg leading-relaxed text-pretty text-background/85">
+              Every skit takes a sharp look at ambition, relationships, character, and the choices that shape your
+              future. Watch full episodes on YouTube or browse the character world right here.
+            </p>
+          </div>
+
+          <div className="relative flex flex-wrap gap-3">
+            <a
+              href={youtube}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={cn(
+                buttonVariants({ size: 'lg' }),
+                'h-12 gap-2 bg-accent px-6 text-base font-bold text-accent-foreground hover:bg-accent/90',
+              )}
+            >
+              Watch on YouTube
+              <ArrowUpRight className="size-4" aria-hidden="true" />
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>
+            <Link
+              href="/episodes"
+              className={cn(
+                buttonVariants({ variant: 'outline', size: 'lg' }),
+                'h-12 border-background/30 bg-transparent px-6 text-base text-background hover:bg-background/10 hover:text-background',
+              )}
+            >
+              Story archive
+            </Link>
+          </div>
+        </aside>
+      </div>
     </section>
   )
 }

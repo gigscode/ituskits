@@ -139,7 +139,7 @@ export default async function EpisodePage({ params }: EpisodePageProps) {
 
           <section aria-labelledby="follow-heading" className="flex flex-col gap-3 rounded-lg border border-border bg-card p-5">
             <h2 id="follow-heading" className="font-display text-xl font-bold">
-              Follow the story
+              Never miss a release
             </h2>
             <p className="text-lg leading-relaxed text-muted-foreground">Get notified when the next episode is published.</p>
             <Link href="/community" className="w-fit font-semibold underline-offset-4 hover:underline">

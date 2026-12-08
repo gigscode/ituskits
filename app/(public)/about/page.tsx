@@ -8,25 +8,25 @@ import { cn } from '@/lib/utils'
 export const metadata: Metadata = {
   title: 'About',
   description:
-    'ITU SKITS is an original African animation and entertainment brand building a franchise around recurring characters, family stories and Nigerian Pidgin humour.',
+    'ITU SKITS is an original African animation studio building a character universe, creator training, direct community, and brand partnerships around practical life wisdom.',
   alternates: { canonical: '/about' },
 }
 
 const pillars = [
   {
-    title: 'Everyday African stories',
+    title: 'An original character universe',
     description:
-      'Itu and Oche navigate the relatable moments families, friends and communities across Africa know by heart.',
+      'Itu, Oche, and recurring series collections explore ambition, trust, love, and the choices that shape real lives.',
   },
   {
-    title: 'Nigerian Pidgin, global reach',
+    title: 'Creator guides & training',
     description:
-      'Authentic Pidgin dialogue paired with clear English subtitles keeps the original voice intact for viewers everywhere.',
+      'Through free animation PDFs, storytelling ebooks, and video training, we help new creators turn ideas into stories that travel.',
   },
   {
-    title: 'A growing universe',
+    title: 'Direct community & brand partnerships',
     description:
-      'From short animated skits to recurring series, books, training and licensed merch, every release expands the world.',
+      'We connect directly with our audience off-algorithm and collaborate with ambitious brands on sponsored stories, licensing, and merch.',
   },
 ]
 
@@ -38,26 +38,25 @@ export default function AboutPage() {
           <SectionHeading
             as="h1"
             eyebrow="About ITU SKITS"
-            title="Original stories from an African point of view"
+            title="Animated wisdom hacks built for ambitious people"
           />
           <p className="text-xl leading-[1.7] text-pretty text-foreground/85 sm:text-[22px]">
-            ITU SKITS is an original animation and entertainment brand. Our stories follow recurring characters, Itu
-            and Oche, through the everyday situations that families, friends and communities across Africa will
-            recognise.
+            ITU SKITS is an original African animation and entertainment brand. Our stories follow Itu, Oche, and a
+            growing cast through the everyday choices, relationships, and turning points people care about most.
           </p>
           <p className="text-xl leading-[1.7] text-pretty text-foreground/85 sm:text-[22px]">
-            The humour is warm, the dialogue is Nigerian Pidgin with clear English subtitles, and every lesson is
-            crafted to land gently with family-friendly stories at the centre.
+            Written in Nigerian Pidgin with clear English subtitles, every story blends sharp wit with practical wisdom
+            you can carry into real life without ever feeling lectured.
           </p>
           <div className="flex flex-col gap-3 pt-2 sm:flex-row">
             <Link href="/characters" className={cn(buttonVariants({ size: 'lg' }), 'h-12 px-6 text-base')}>
-              Meet the characters
+              Explore the universe
             </Link>
             <Link
-              href="/partnerships"
+              href="/shop"
               className={cn(buttonVariants({ variant: 'outline', size: 'lg' }), 'h-12 px-6 text-base')}
             >
-              Work with us
+              Visit shop &amp; training
             </Link>
           </div>
         </div>
@@ -74,7 +73,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section aria-label="What drives our stories" className="grid gap-6 md:grid-cols-3">
+      <section aria-label="Our four home-base pillars" className="grid gap-6 md:grid-cols-3">
         {pillars.map((pillar) => (
           <article key={pillar.title} className="flex flex-col gap-3 rounded-2xl border border-border bg-card p-6 sm:p-8">
             <h2 className="font-display text-2xl font-bold">{pillar.title}</h2>
