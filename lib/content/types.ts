@@ -41,7 +41,7 @@ export type Episode = {
   status: PublicationStatus
   featured: boolean
   language: string
-  videoUrl: string | null
+  watchUrl: string | null
   thumbnailPath: string | null
   seoTitle: string
   seoDescription: string

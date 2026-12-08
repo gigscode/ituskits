@@ -14,7 +14,7 @@ export function HeroSection({ featuredEpisodeHref }: { featuredEpisodeHref: stri
             African animation and entertainment
           </p>
           <h1 className="font-display text-5xl leading-[1.02] font-extrabold tracking-tight text-balance sm:text-6xl lg:text-7xl">
-            African Stories. Universal Laughter.
+            Animated wisdom hacks.
           </h1>
           <p className="max-w-xl text-lg leading-relaxed text-pretty text-foreground/85 sm:text-xl">
             Meet the characters, stories and everyday wahala bringing African humour to the world.

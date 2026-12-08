@@ -1,7 +1,7 @@
 // Values left empty stay hidden on the site: no link, handle, or media kit is shown until the owner adds it here.
 export const siteConfig = {
   name: 'ITU SKITS',
-  tagline: 'African Stories. Universal Laughter.',
+  tagline: 'Animated wisdom hacks.',
   description:
     'ITU SKITS creates original African animated stories and characters about everyday life, family, faith and village wahala, told in Nigerian Pidgin with English subtitles.',
   locale: 'en_NG',
@@ -17,11 +17,12 @@ export const siteConfig = {
   contactEmail: '',
   whatsappCommunityUrl: '',
   mediaKitUrl: '',
+  youtubeChannelId: 'UCIqXu066idXR5QMkwvteWgw',
   social: {
-    youtube: '',
-    facebook: '',
-    instagram: '',
-    tiktok: '',
+    youtube: 'https://www.youtube.com/@ituskits',
+    facebook: 'https://www.facebook.com/ituskits/',
+    instagram: 'https://www.instagram.com/ituskits01/',
+    tiktok: 'https://www.tiktok.com/@official_ituskits',
   },
 }
 

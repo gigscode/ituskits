@@ -6,7 +6,7 @@ import { EpisodeMeta } from '@/components/episode-meta'
 import { JsonLd } from '@/components/json-ld'
 import { SectionHeading } from '@/components/section-heading'
 import { SharePanel } from '@/components/share-panel'
-import { VideoPlayer } from '@/components/video-player'
+import { WatchPanel } from '@/components/watch-panel'
 import {
   getAdjacentEpisodes,
   getCategoryBySlug,
@@ -83,9 +83,9 @@ export default async function EpisodePage({ params }: EpisodePageProps) {
 
       <div className="grid gap-10 lg:grid-cols-[1.6fr_1fr]">
         <div className="flex flex-col gap-6">
-          <VideoPlayer
+          <WatchPanel
             title={episode.title}
-            videoUrl={episode.videoUrl}
+            watchUrl={episode.watchUrl}
             thumbnailPath={episode.thumbnailPath}
             durationLabel={durationLabel}
           />
@@ -190,7 +190,6 @@ export default async function EpisodePage({ params }: EpisodePageProps) {
           duration: formatIsoDuration(episode.durationSeconds),
           inLanguage: 'en',
           url: canonicalUrl,
-          ...(episode.videoUrl ? { contentUrl: episode.videoUrl, embedUrl: episode.videoUrl } : {}),
           ...(series ? { partOfSeries: { '@type': 'CreativeWorkSeries', name: series.title } } : {}),
         }}
       />

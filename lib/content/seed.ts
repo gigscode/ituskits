@@ -103,7 +103,7 @@ export const episodes: Episode[] = [
     status: 'published',
     featured: true,
     language: 'Nigerian Pidgin with English subtitles',
-    videoUrl: null,
+    watchUrl: null,
     thumbnailPath: null,
     seoTitle: 'Your Father’s House | Itu & Oche',
     seoDescription:
