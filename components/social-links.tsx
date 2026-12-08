@@ -30,11 +30,11 @@ const platformIcons: Record<PlatformKey, ReactNode> = {
   ),
 }
 
-const platforms: Array<{ key: PlatformKey; label: string; accentClassName: string }> = [
-  { key: 'youtube', label: 'YouTube', accentClassName: 'text-primary' },
-  { key: 'facebook', label: 'Facebook', accentClassName: 'text-accent' },
-  { key: 'instagram', label: 'Instagram', accentClassName: 'text-primary' },
-  { key: 'tiktok', label: 'TikTok', accentClassName: 'text-accent' },
+const platforms: Array<{ key: PlatformKey; label: string }> = [
+  { key: 'youtube', label: 'YouTube' },
+  { key: 'facebook', label: 'Facebook' },
+  { key: 'instagram', label: 'Instagram' },
+  { key: 'tiktok', label: 'TikTok' },
 ]
 
 type SocialLinksProps = {
@@ -50,7 +50,7 @@ export function SocialLinks({ className, variant = 'default' }: SocialLinksProps
     <ul
       className={cn(
         'flex flex-wrap items-center gap-2',
-        variant === 'topbar' && 'gap-1.5 sm:gap-2',
+        variant === 'topbar' && 'flex-nowrap gap-2',
         className,
       )}
     >
@@ -62,11 +62,11 @@ export function SocialLinks({ className, variant = 'default' }: SocialLinksProps
             rel="noopener noreferrer"
             onClick={() => trackEvent('social_link_click', { platform: platform.key, location: variant })}
             className={cn(
-              'group inline-flex items-center gap-2 font-semibold transition-all focus-visible:outline-none focus-visible:ring-3',
+              'group inline-flex items-center justify-center gap-2 font-semibold transition-all focus-visible:outline-none focus-visible:ring-3',
               variant === 'default' &&
                 'h-10 rounded-md border border-input bg-card px-4 text-sm hover:border-primary hover:bg-primary/5 focus-visible:ring-ring/50',
               variant === 'topbar' &&
-                'h-8 rounded-full border border-background/25 bg-background/12 px-3 text-xs font-bold tracking-wide text-background hover:-translate-y-0.5 hover:border-accent hover:bg-accent hover:text-accent-foreground focus-visible:ring-accent sm:h-9 sm:px-3.5 sm:text-sm',
+                'size-9 rounded-full border border-background/30 bg-background/10 text-sm font-bold tracking-wide text-background hover:-translate-y-0.5 hover:border-accent hover:bg-accent hover:text-accent-foreground focus-visible:ring-accent sm:h-9 sm:w-auto sm:px-3.5',
               variant === 'spotlight' &&
                 'h-11 rounded-full border-2 border-foreground/20 bg-card px-4 text-sm font-bold text-foreground shadow-sm hover:-translate-y-0.5 hover:border-foreground hover:bg-accent focus-visible:ring-foreground/50',
             )}
@@ -75,13 +75,13 @@ export function SocialLinks({ className, variant = 'default' }: SocialLinksProps
               className={cn(
                 'transition-colors',
                 variant === 'topbar'
-                  ? `${platform.accentClassName} group-hover:text-accent-foreground`
+                  ? 'text-accent group-hover:text-accent-foreground'
                   : 'text-primary group-hover:text-foreground',
               )}
             >
               {platformIcons[platform.key]}
             </span>
-            <span>{platform.label}</span>
+            <span className={variant === 'topbar' ? 'sr-only sm:not-sr-only' : undefined}>{platform.label}</span>
             <span className="sr-only"> (opens in a new tab)</span>
           </a>
         </li>
