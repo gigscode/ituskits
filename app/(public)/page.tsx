@@ -1,18 +1,14 @@
 import type { Metadata } from 'next'
 import { CommunityPanel } from '@/components/community-panel'
 import { FeaturedEpisode } from '@/components/featured-episode'
-import { CharactersSection } from '@/components/home/characters-section'
 import { PartnershipCallout } from '@/components/home/partnership-callout'
-import { SeriesSection } from '@/components/home/series-section'
 import { ShopSection } from '@/components/home/shop-section'
 import { WhySection } from '@/components/home/why-section'
 import { JsonLd } from '@/components/json-ld'
 import { PlatformFeeds } from '@/components/platform-feeds'
 import { HeroSection } from '@/components/home/hero-section'
 import {
-  getCharacters,
   getFeaturedEpisode,
-  getSeriesList,
 } from '@/lib/content/queries'
 import { absoluteUrl, siteConfig } from '@/lib/site-config'
 
@@ -33,8 +29,6 @@ export default function HomePage() {
         <FeaturedEpisode episode={featuredEpisode} eyebrow="Featured story" headingId="latest-episode-heading" />
       ) : null}
       <ShopSection />
-      <CharactersSection characters={getCharacters()} />
-      <SeriesSection series={getSeriesList()} />
       <WhySection />
       <section className="mx-auto w-full max-w-6xl px-4 py-14 sm:px-6 md:py-20">
         <CommunityPanel
