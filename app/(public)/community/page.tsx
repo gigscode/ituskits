@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { CommunityPanel } from '@/components/community-panel'
+import { PlatformFeeds } from '@/components/platform-feeds'
 import { EpisodeCard } from '@/components/episode-card'
 import { SectionHeading } from '@/components/section-heading'
 import { getPublishedEpisodes } from '@/lib/content/queries'
@@ -22,6 +23,8 @@ export default function CommunityPage() {
         title="Don’t miss the next episode."
         description="Get new stories, special releases and updates from the ITU SKITS universe. No account needed."
       />
+
+      <PlatformFeeds />
 
       {latestEpisodes.length > 0 ? (
         <section aria-labelledby="community-episodes-heading" className="flex flex-col gap-8">

@@ -17,11 +17,12 @@ export const siteConfig = {
   contactEmail: '',
   whatsappCommunityUrl: '',
   mediaKitUrl: '',
+  youtubeChannelId: 'UCIqXu066idXR5QMkwvteWgw',
   social: {
-    youtube: '',
-    facebook: '',
-    instagram: '',
-    tiktok: '',
+    youtube: 'https://www.youtube.com/@ituskits',
+    facebook: 'https://www.facebook.com/ituskits/',
+    instagram: 'https://www.instagram.com/ituskits01/',
+    tiktok: 'https://www.tiktok.com/@official_ituskits',
   },
 }
 
