@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import Link from 'next/link'
 import { buttonVariants } from '@/components/ui/button'
 import { primaryNavigation } from '@/lib/navigation'
@@ -14,9 +15,16 @@ export function SiteHeader() {
         <Link
           href="/"
           aria-label={`${siteConfig.name} home`}
-          className="rounded-sm font-display text-xl font-extrabold tracking-tight focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+          className="inline-flex shrink-0 items-center rounded-sm focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
         >
-          ITU SKITS
+          <Image
+            src="/ituSkits Logo.png"
+            alt={siteConfig.name}
+            width={979}
+            height={733}
+            priority
+            className="h-12 w-auto object-contain"
+          />
         </Link>
 
         <nav aria-label="Primary" className="hidden items-center gap-6 lg:flex">
