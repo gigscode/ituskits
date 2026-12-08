@@ -1,0 +1,44 @@
+import type { Metadata } from 'next'
+import { SectionHeading } from '@/components/section-heading'
+
+export const metadata: Metadata = {
+  title: 'Privacy policy',
+  description: 'How ITU SKITS handles the details you share when you subscribe, make a partnership enquiry or contact us.',
+  alternates: { canonical: '/privacy' },
+}
+
+export default function PrivacyPage() {
+  return (
+    <main id="main" className="mx-auto flex w-full max-w-3xl flex-col gap-10 px-4 py-12 sm:px-6 sm:py-16">
+      <SectionHeading as="h1" eyebrow="Legal" title="Privacy policy" description="Last updated 8 December 2026." />
+      <div className="flex flex-col gap-8 text-pretty text-foreground/85">
+        <section className="flex flex-col gap-3">
+          <h2 className="font-display text-2xl font-bold">What we collect</h2>
+          <ul className="list-disc space-y-2 pl-5">
+            <li>Your email address and consent choice when you subscribe for updates.</li>
+            <li>Your name, work email, company, website, enquiry type and project details when you send a partnership enquiry.</li>
+            <li>Your name, email address and message when you contact us.</li>
+          </ul>
+        </section>
+        <section className="flex flex-col gap-3">
+          <h2 className="font-display text-2xl font-bold">How we use it</h2>
+          <p>We use these details only to send the updates you asked for and to respond to your enquiry. We do not sell your details.</p>
+        </section>
+        <section className="flex flex-col gap-3">
+          <h2 className="font-display text-2xl font-bold">Analytics</h2>
+          <p>
+            Analytics are not active on this website yet. If we add them, this policy will describe what is measured
+            and we will ask for consent where the law requires it.
+          </p>
+        </section>
+        <section className="flex flex-col gap-3">
+          <h2 className="font-display text-2xl font-bold">Your choices</h2>
+          <p>
+            You can unsubscribe from updates at any time. To ask for your details to be corrected or deleted, contact us
+            through the contact page.
+          </p>
+        </section>
+      </div>
+    </main>
+  )
+}
