@@ -41,7 +41,7 @@ export function SeriesCard({ series, episodeCount }: SeriesCardProps) {
             {seriesStatusLabels[series.status]}
           </span>
         </div>
-        <p className="text-pretty text-foreground/85">{series.description}</p>
+        <p className="text-lg leading-relaxed text-pretty text-foreground/85">{series.description}</p>
         {characters.length > 0 ? (
           <p className="text-sm text-muted-foreground">
             Featuring{' '}

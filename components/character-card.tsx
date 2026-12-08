@@ -24,7 +24,7 @@ export function CharacterCard({ character }: { character: Character }) {
             {character.name}
           </Link>
         </h3>
-        <p className="text-muted-foreground">{character.role}</p>
+        <p className="text-lg leading-relaxed text-muted-foreground">{character.role}</p>
       </div>
     </article>
   )

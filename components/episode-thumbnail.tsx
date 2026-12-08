@@ -1,3 +1,4 @@
+import { Play } from 'lucide-react'
 import Image from 'next/image'
 import { cn } from '@/lib/utils'
 
@@ -17,7 +18,7 @@ export function EpisodeThumbnail({
   priority = false,
 }: EpisodeThumbnailProps) {
   return (
-    <div className={cn('relative aspect-video overflow-hidden rounded-lg bg-primary', className)}>
+    <div className={cn('relative aspect-video overflow-hidden rounded-xl bg-primary shadow-sm', className)}>
       {src ? (
         <Image
           src={src}
@@ -28,9 +29,25 @@ export function EpisodeThumbnail({
           className="object-cover"
         />
       ) : (
-        <div className="flex h-full flex-col justify-between p-5 text-primary-foreground">
-          <span className="font-display text-sm font-bold tracking-[0.2em]">ITU SKITS</span>
-          <span className="font-display text-2xl leading-tight font-bold text-balance sm:text-3xl">
+        <div className="relative flex h-full flex-col justify-between bg-gradient-to-br from-primary via-primary to-primary-hover p-6 text-primary-foreground">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-12 -right-12 size-44 rounded-full bg-accent/30"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -bottom-14 left-8 size-36 rounded-full bg-foreground/10"
+          />
+          <div className="relative flex items-center justify-between">
+            <span className="font-display text-sm font-extrabold tracking-[0.2em]">ITU SKITS</span>
+            <span
+              aria-hidden="true"
+              className="flex size-10 items-center justify-center rounded-full bg-foreground text-background shadow-sm"
+            >
+              <Play className="size-4 fill-current translate-x-0.5" />
+            </span>
+          </div>
+          <span className="relative font-display text-2xl leading-tight font-extrabold text-balance sm:text-3xl">
             {title}
           </span>
         </div>

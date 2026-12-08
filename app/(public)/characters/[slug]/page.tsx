@@ -68,12 +68,12 @@ export default async function CharacterPage({ params }: CharacterPageProps) {
                 .map((detail) => (
                   <div key={detail.label} className="flex flex-col gap-1">
                     <dt className="text-sm font-semibold tracking-wider uppercase">{detail.label}</dt>
-                    <dd className="text-lg leading-relaxed text-pretty text-foreground/85">{detail.value}</dd>
+                    <dd className="text-xl leading-[1.7] text-pretty text-foreground/85">{detail.value}</dd>
                   </div>
                 ))}
             </dl>
           ) : (
-            <p className="text-lg leading-relaxed text-pretty text-foreground/85">
+            <p className="text-xl leading-[1.7] text-pretty text-foreground/85">
               The full profile for {character.name} is being prepared. Episodes featuring {character.name} are listed below.
             </p>
           )}

@@ -14,7 +14,7 @@ export function SiteFooter() {
       <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:px-6 md:grid-cols-[1.4fr_1fr_1fr]">
         <div className="flex flex-col gap-4">
           <p className="font-display text-2xl font-extrabold tracking-tight">ITU SKITS</p>
-          <p className="max-w-sm text-muted-foreground">{siteConfig.tagline}</p>
+          <p className="max-w-sm text-lg text-muted-foreground">{siteConfig.tagline}</p>
           {siteConfig.contactEmail ? (
             <a href={`mailto:${siteConfig.contactEmail}`} className={footerLinkClassName}>
               {siteConfig.contactEmail}

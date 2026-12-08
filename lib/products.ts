@@ -34,7 +34,10 @@ export const products: Product[] = [
     description: 'A free starter PDF on the basics of animation for storytellers.',
     details: ['Free to download', 'PDF format'],
     price: null,
-    image: null,
+    image: {
+      src: '/images/shop/pdf-guide.jpg',
+      alt: 'Illustrated animation starter workbook and storyboard sheets on a warm cream desk',
+    },
   },
   {
     slug: 'animation-storytelling-ebook',
@@ -43,7 +46,10 @@ export const products: Product[] = [
     description: 'A paid ebook on building characters and stories for animated skits.',
     details: ['Digital ebook', 'Price announced at launch'],
     price: null,
-    image: null,
+    image: {
+      src: '/images/shop/storytelling-ebook.jpg',
+      alt: 'Hardcover book and digital tablet displaying an abstract clapperboard and speech bubble cover',
+    },
   },
   {
     slug: 'animation-video-training',
@@ -52,7 +58,10 @@ export const products: Product[] = [
     description: 'Paid training on animation video creation and sharing your work so it reaches more people.',
     details: ['Online training', 'Price announced at launch'],
     price: null,
-    image: null,
+    image: {
+      src: '/images/shop/video-training.jpg',
+      alt: 'Widescreen animation timeline monitor with drawing tablet and stylus on a studio desk',
+    },
   },
   {
     slug: 'navy-polo-shirt',

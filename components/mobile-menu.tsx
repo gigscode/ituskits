@@ -2,6 +2,7 @@
 
 import Link from 'next/link'
 import { useEffect, useId, useState } from 'react'
+import { SocialLinks } from '@/components/social-links'
 import { buttonVariants } from '@/components/ui/button'
 import { primaryNavigation } from '@/lib/navigation'
 import { siteConfig } from '@/lib/site-config'
@@ -91,7 +92,8 @@ export function MobileMenu() {
             ))}
           </ul>
 
-          <div className="flex flex-col gap-6">
+          <div className="flex flex-col gap-5">
+            <SocialLinks variant="spotlight" />
             <Link
               href="/episodes"
               onClick={() => setOpen(false)}

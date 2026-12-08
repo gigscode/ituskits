@@ -16,7 +16,7 @@ export function HeroSection({ featuredEpisodeHref }: { featuredEpisodeHref: stri
           <h1 className="font-display text-5xl leading-[1.02] font-extrabold tracking-tight text-balance sm:text-6xl lg:text-7xl">
             Animated wisdom hacks.
           </h1>
-          <p className="max-w-xl text-lg leading-relaxed text-pretty text-foreground/85 sm:text-xl">
+          <p className="max-w-xl text-xl leading-relaxed text-pretty text-foreground/85 sm:text-2xl">
             Meet the characters, stories and everyday wahala bringing African humour to the world.
           </p>
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center">

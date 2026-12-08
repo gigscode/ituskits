@@ -91,8 +91,8 @@ export default async function EpisodePage({ params }: EpisodePageProps) {
           />
           <SectionHeading as="h1" title={episode.title} className="max-w-none" />
           <EpisodeMeta episode={episode} seriesTitle={series?.title} categoryName={category?.name} />
-          <p className="text-lg leading-relaxed text-pretty text-foreground/85">{episode.description}</p>
-          <p className="text-sm text-muted-foreground">Language: {episode.language}</p>
+          <p className="text-xl leading-[1.7] text-pretty text-foreground/85 sm:text-[22px]">{episode.description}</p>
+          <p className="text-base text-muted-foreground">Language: {episode.language}</p>
         </div>
 
         <aside aria-label="Episode details" className="flex flex-col gap-8">
@@ -141,7 +141,7 @@ export default async function EpisodePage({ params }: EpisodePageProps) {
             <h2 id="follow-heading" className="font-display text-xl font-bold">
               Follow the story
             </h2>
-            <p className="text-muted-foreground">Get notified when the next episode is published.</p>
+            <p className="text-lg leading-relaxed text-muted-foreground">Get notified when the next episode is published.</p>
             <Link href="/community" className="w-fit font-semibold underline-offset-4 hover:underline">
               Get episode updates
             </Link>

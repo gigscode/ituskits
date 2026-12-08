@@ -11,7 +11,7 @@ export default function TermsPage() {
   return (
     <main id="main" className="mx-auto flex w-full max-w-3xl flex-col gap-10 px-4 py-12 sm:px-6 sm:py-16">
       <SectionHeading as="h1" eyebrow="Legal" title="Terms of use" description="Last updated 8 December 2026." />
-      <div className="flex flex-col gap-8 text-pretty text-foreground/85">
+      <div className="flex flex-col gap-8 text-lg leading-[1.7] text-pretty text-foreground/85 sm:text-xl">
         <section className="flex flex-col gap-3">
           <h2 className="font-display text-2xl font-bold">Using the website</h2>
           <p>You can watch episodes, browse the site and share links for personal, non-commercial use.</p>

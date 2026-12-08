@@ -1,3 +1,4 @@
+import { Play } from 'lucide-react'
 import { EpisodeThumbnail } from '@/components/episode-thumbnail'
 import { SocialLinks } from '@/components/social-links'
 import { buttonVariants } from '@/components/ui/button'
@@ -15,28 +16,39 @@ export function WatchPanel({ title, watchUrl, thumbnailPath, durationLabel }: Wa
   return (
     <section
       aria-labelledby="watch-heading"
-      className="flex flex-col gap-6 rounded-lg border border-border bg-card p-5 sm:p-6 md:flex-row md:items-center"
+      className="flex flex-col gap-6 overflow-hidden rounded-2xl border border-border bg-card p-4 sm:p-6"
     >
-      <EpisodeThumbnail title={title} src={thumbnailPath} className="w-full shrink-0 md:w-72" priority />
+      <EpisodeThumbnail
+        title={title}
+        src={thumbnailPath}
+        className="w-full"
+        sizes="(min-width: 1024px) 60vw, 100vw"
+        priority
+      />
       <div className="flex flex-col gap-4">
-        <div className="flex flex-col gap-1">
-          <h2 id="watch-heading" className="font-display text-xl font-bold">
-            Watch this episode
-          </h2>
-          <p className="text-sm text-muted-foreground">Runtime {durationLabel}. Follow the stories on the platforms below.</p>
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <div className="flex flex-col gap-1">
+            <h2 id="watch-heading" className="font-display text-2xl font-bold">
+              Watch this episode
+            </h2>
+            <p className="text-lg leading-relaxed text-muted-foreground">
+              Runtime {durationLabel}. Watch on any of our official channels below.
+            </p>
+          </div>
+          {watchUrl ? (
+            <a
+              href={watchUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={cn(buttonVariants({ size: 'lg' }), 'h-12 gap-2 px-6 text-base')}
+            >
+              <Play className="size-4 fill-current" aria-hidden="true" />
+              Watch now
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>
+          ) : null}
         </div>
-        {watchUrl ? (
-          <a
-            href={watchUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={cn(buttonVariants({ size: 'lg' }), 'w-fit')}
-          >
-            Watch now
-            <span className="sr-only"> (opens in a new tab)</span>
-          </a>
-        ) : null}
-        <SocialLinks />
+        <SocialLinks variant="spotlight" />
       </div>
     </section>
   )

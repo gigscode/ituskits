@@ -11,7 +11,7 @@ export default function PrivacyPage() {
   return (
     <main id="main" className="mx-auto flex w-full max-w-3xl flex-col gap-10 px-4 py-12 sm:px-6 sm:py-16">
       <SectionHeading as="h1" eyebrow="Legal" title="Privacy policy" description="Last updated 8 December 2026." />
-      <div className="flex flex-col gap-8 text-pretty text-foreground/85">
+      <div className="flex flex-col gap-8 text-lg leading-[1.7] text-pretty text-foreground/85 sm:text-xl">
         <section className="flex flex-col gap-3">
           <h2 className="font-display text-2xl font-bold">What we collect</h2>
           <ul className="list-disc space-y-2 pl-5">

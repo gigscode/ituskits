@@ -31,7 +31,7 @@ export function FeaturedEpisode({ episode, eyebrow, headingId }: FeaturedEpisode
       />
       <div className="flex flex-col gap-5">
         <SectionHeading as="h2" id={headingId} eyebrow={eyebrow} title={episode.title} />
-        <p className="text-lg leading-relaxed text-pretty text-foreground/85">{episode.description}</p>
+        <p className="text-xl leading-relaxed text-pretty text-foreground/85 sm:text-[22px]">{episode.description}</p>
         <EpisodeMeta episode={episode} seriesTitle={series?.title} categoryName={category?.name} />
         <div>
           <Link

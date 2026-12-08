@@ -32,7 +32,7 @@ export function SectionHeading({
         {title}
       </Heading>
       {description ? (
-        <p className="text-lg leading-relaxed text-pretty text-foreground/85">{description}</p>
+        <p className="text-xl leading-relaxed text-pretty text-foreground/85 sm:text-[22px]">{description}</p>
       ) : null}
     </div>
   )
