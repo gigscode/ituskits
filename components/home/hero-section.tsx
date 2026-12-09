@@ -39,13 +39,13 @@ export function HeroSection() {
 
         <div className="grid grid-cols-2 gap-4 animate-rise [animation-delay:150ms] sm:gap-6">
           <Artwork
-            src={null}
+            src="/itu.jpeg"
             alt="Itu character artwork"
             label="Itu"
             className="aspect-[4/5] translate-y-8"
           />
           <Artwork
-            src={null}
+            src="/oche.jpeg"
             alt="Oche character artwork"
             label="Oche"
             className="aspect-[4/5]"
