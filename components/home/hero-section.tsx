@@ -20,17 +20,23 @@ export function HeroSection() {
             Short animated stories packed with practical wisdom for people building better choices, stronger
             relationships, and a life that wins.
           </p>
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+          <div className="grid grid-cols-2 gap-3 sm:flex sm:flex-row sm:items-center">
             <a
               href="#platform-feeds-heading"
-              className={cn(buttonVariants({ size: 'lg' }), 'h-12 gap-2 px-6 text-base')}
+              className={cn(
+                buttonVariants({ size: 'lg' }),
+                'h-14 w-full justify-center gap-2 px-3 text-center text-sm whitespace-nowrap sm:h-12 sm:w-auto sm:px-6 sm:text-base',
+              )}
             >
               Watch Latest Episode
               <ArrowRight aria-hidden="true" />
             </a>
             <Link
               href="/characters"
-              className={cn(buttonVariants({ variant: 'outline', size: 'lg' }), 'h-12 px-6 text-base')}
+              className={cn(
+                buttonVariants({ variant: 'outline', size: 'lg' }),
+                'h-14 w-full justify-center px-3 text-center text-sm whitespace-nowrap sm:h-12 sm:w-auto sm:px-6 sm:text-base',
+              )}
             >
               Meet the Characters
             </Link>
