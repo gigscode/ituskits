@@ -10,8 +10,7 @@ const headingId = 'platform-feeds-heading'
 
 export function PlatformFeeds() {
   const { youtube } = siteConfig.social
-  const youtubeUploadsPlaylistId = siteConfig.youtubeChannelId.replace(/^UC/, 'UU')
-  const youtubeEmbedUrl = `https://www.youtube-nocookie.com/embed/videoseries?list=${youtubeUploadsPlaylistId}`
+  const youtubeEmbedUrl = 'https://www.youtube-nocookie.com/embed/9zM48zrzsaY'
 
   if (youtube === '') return null
 
