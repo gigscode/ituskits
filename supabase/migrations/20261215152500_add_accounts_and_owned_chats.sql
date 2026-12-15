@@ -36,14 +36,36 @@ alter table public.anonymous_threads
   alter column token_hash drop not null;
 
 alter table public.anonymous_threads
-  add column user_id uuid references auth.users(id) on delete cascade;
+  add column if not exists user_id uuid;
 
-alter table public.anonymous_threads
-  add constraint anonymous_threads_access_owner_check
-  check (
-    (token_hash is not null and user_id is null)
-    or (token_hash is null and user_id is not null)
-  );
+do $$
+begin
+  if not exists (
+    select 1
+    from pg_constraint
+    where conrelid = 'public.anonymous_threads'::regclass
+      and conname = 'anonymous_threads_user_id_fkey'
+  ) then
+    alter table public.anonymous_threads
+      add constraint anonymous_threads_user_id_fkey
+      foreign key (user_id) references auth.users(id) on delete cascade;
+  end if;
+
+  if not exists (
+    select 1
+    from pg_constraint
+    where conrelid = 'public.anonymous_threads'::regclass
+      and conname = 'anonymous_threads_access_owner_check'
+  ) then
+    alter table public.anonymous_threads
+      add constraint anonymous_threads_access_owner_check
+      check (
+        (token_hash is not null and user_id is null)
+        or (token_hash is null and user_id is not null)
+      );
+  end if;
+end;
+$$;
 
 create index if not exists anonymous_threads_user_activity_idx
   on public.anonymous_threads (user_id, last_activity_at desc)

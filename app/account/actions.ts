@@ -104,7 +104,15 @@ export async function loadAccountThreadsAction(): Promise<
   if (error || !data.user) return { ok: false, message: 'Sign in again to view your conversations.' }
 
   const result = await listAccountThreads(data.user.id)
-  if (!result.ok) return { ok: false, message: 'Could not load your conversations. Please try again.' }
+  if (!result.ok) {
+    if (result.reason === 'schema_not_ready') {
+      return { ok: false, message: 'Account chat setup is incomplete. Ask the site owner to apply the account-chat database migration.' }
+    }
+    if (result.reason === 'not_configured') {
+      return { ok: false, message: 'Account chat is not configured on the server yet.' }
+    }
+    return { ok: false, message: 'Could not load your conversations. Please try again.' }
+  }
   return { ok: true, threads: result.threads }
 }
 

@@ -52,10 +52,17 @@ export default async function AccountPage({ searchParams }: AccountPageProps) {
 
   const result = await listAccountThreads(data.user.id)
   if (!result.ok) {
+    const message =
+      result.reason === 'schema_not_ready'
+        ? 'Account chat setup is incomplete. Ask the site owner to apply the account-chat database migration in Supabase, then reload.'
+        : result.reason === 'not_configured'
+          ? 'Account chat is not configured on the server. Check the Supabase server environment.'
+          : 'Could not load your conversations. Please check the Supabase configuration and try again.'
+
     return (
       <main id="main" className="mx-auto flex w-full max-w-3xl flex-1 items-center px-4 py-12">
         <p role="alert" className="w-full rounded-2xl border border-destructive/40 bg-destructive/10 p-5 text-sm">
-          Could not load your conversations. Please try again later.
+          {message}
         </p>
       </main>
     )

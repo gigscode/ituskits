@@ -6,6 +6,14 @@ import {
   type ThreadWithMessages,
 } from '@/lib/ask-threads'
 
+type AccountThreadFailure = 'not_configured' | 'schema_not_ready' | 'failed'
+
+function classifyQueryFailure(result: { status: number; reason: 'not_configured' | 'failed' }): AccountThreadFailure {
+  if (result.reason === 'not_configured') return 'not_configured'
+  if (result.status === 400 || result.status === 404) return 'schema_not_ready'
+  return 'failed'
+}
+
 export async function createAccountThread(
   userId: string,
   input: { message: string; topic: string },
@@ -48,13 +56,13 @@ export async function createAccountThread(
 
 export async function listAccountThreads(
   userId: string,
-): Promise<{ ok: true; threads: ThreadWithMessages[] } | { ok: false }> {
+): Promise<{ ok: true; threads: ThreadWithMessages[] } | { ok: false; reason: AccountThreadFailure }> {
   const nowIso = new Date().toISOString()
   const threadsRes = await supabaseRest<AnonymousThread[]>(
     `anonymous_threads?user_id=eq.${encodeURIComponent(userId)}&expires_at=gt.${encodeURIComponent(nowIso)}&select=id,user_id,topic,reply_contact,status,created_at,last_activity_at,expires_at&order=last_activity_at.desc&limit=100`,
   )
 
-  if (!threadsRes.ok) return { ok: false }
+  if (!threadsRes.ok) return { ok: false, reason: classifyQueryFailure(threadsRes) }
   const threads = threadsRes.data ?? []
   if (threads.length === 0) return { ok: true, threads: [] }
 
@@ -63,7 +71,7 @@ export async function listAccountThreads(
     `anonymous_thread_messages?thread_id=in.(${ids})&select=id,thread_id,sender,body,created_at&order=created_at.asc`,
   )
 
-  if (!messagesRes.ok) return { ok: false }
+  if (!messagesRes.ok) return { ok: false, reason: classifyQueryFailure(messagesRes) }
 
   const messagesByThread = new Map<string, ThreadMessage[]>()
   for (const message of messagesRes.data ?? []) {
