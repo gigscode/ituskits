@@ -1,5 +1,4 @@
 export const ASK_MAX_LENGTH = 2000
-export const ASK_MIN_LENGTH = 15
 
 export const askTopicOptions = [
   { value: 'worry-and-anxiety', label: 'Worry and anxiety' },

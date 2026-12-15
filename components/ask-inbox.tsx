@@ -33,7 +33,7 @@ import {
   type ThreadLookupItem,
 } from '@/app/actions/ask'
 import { HoneypotField } from '@/components/form-fields'
-import { ASK_MAX_LENGTH, ASK_MIN_LENGTH, askTopicOptions } from '@/lib/ask-options'
+import { ASK_MAX_LENGTH, askTopicOptions } from '@/lib/ask-options'
 import { THREAD_MAX_USER_MESSAGES, type ThreadMessage, type ThreadStatus } from '@/lib/ask-threads'
 import { siteConfig } from '@/lib/site-config'
 import { cn } from '@/lib/utils'
@@ -275,10 +275,6 @@ export function AskInbox() {
       const trimmed = draftText.trim()
       if (!trimmed) {
         setComposerError('Please write something before you send.')
-        return
-      }
-      if (trimmed.length < ASK_MIN_LENGTH) {
-        setComposerError('Please add a little more so I can understand what you are going through.')
         return
       }
       if (!agreed) {

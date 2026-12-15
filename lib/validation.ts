@@ -1,7 +1,6 @@
 import { z } from 'zod'
 import {
   ASK_MAX_LENGTH,
-  ASK_MIN_LENGTH,
   askTopicOptions,
 } from '@/lib/ask-options'
 import {
@@ -104,7 +103,6 @@ export const askSchema = z.object({
       .string()
       .trim()
       .min(1, 'Please write something before you send.')
-      .min(ASK_MIN_LENGTH, 'Please add a little more so I can understand what you are going through.')
       .max(
         ASK_MAX_LENGTH,
         `Your message is too long. Please shorten it to ${ASK_MAX_LENGTH.toLocaleString()} characters or fewer.`,
