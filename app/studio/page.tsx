@@ -24,7 +24,7 @@ export default async function StudioPage() {
           <p className="text-sm font-semibold tracking-[0.18em] text-primary uppercase">Private studio</p>
           <h1 className="font-display text-4xl font-extrabold text-balance">ITU SKITS Studio Sign-In</h1>
           <p className="text-lg text-pretty text-foreground/85">
-            Limited to approved administrators via Supabase Auth. There is no public registration.
+            Sign in with a Supabase account granted the super_admin role. Public account registration does not grant studio access.
           </p>
         </div>
 
@@ -46,7 +46,7 @@ export default async function StudioPage() {
       <StudioInbox
         adminEmail={admin.email}
         initialThreads={threadsRes.ok ? threadsRes.threads : []}
-        loadError={!threadsRes.ok ? 'Could not load anonymous threads from Supabase.' : null}
+        loadError={!threadsRes.ok ? 'Could not load conversations from Supabase.' : null}
       />
     </main>
   )

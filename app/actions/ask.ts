@@ -1,6 +1,5 @@
 'use server'
 
-import { headers } from 'next/headers'
 import { z } from 'zod'
 import {
   appendUserFollowUp,
@@ -9,7 +8,7 @@ import {
   normalizeThreadToken,
   type ThreadWithMessages,
 } from '@/lib/ask-threads'
-import { checkRateLimit, hashRateLimitKey } from '@/lib/rate-limit'
+import { checkAskRateLimit } from '@/lib/ask-rate-limit'
 import { askFollowUpSchema, askSchema } from '@/lib/validation'
 
 const ASK_SEND_FAILED_MESSAGE = 'Something went wrong and your message was not sent. Please try again.'
@@ -28,16 +27,6 @@ export type ThreadLookupItem = {
 export type FollowUpResult =
   | { status: 'success'; thread: ThreadWithMessages }
   | { status: 'error'; message: string }
-
-async function checkAskRateLimit(): Promise<boolean> {
-  const headerStore = await headers()
-  const rawIp =
-    headerStore.get('x-forwarded-for')?.split(',')[0]?.trim() ||
-    headerStore.get('x-real-ip')?.trim() ||
-    'unknown'
-
-  return checkRateLimit(hashRateLimitKey(rawIp)).allowed
-}
 
 export async function submitAnonymousMessage(formData: FormData): Promise<AskSubmitResult> {
   if (String(formData.get('website_url') ?? '') !== '') {

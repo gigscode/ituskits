@@ -15,6 +15,7 @@ export type ThreadMessage = {
 
 export type AnonymousThread = {
   id: string
+  user_id: string | null
   topic: string | null
   reply_contact: string | null
   status: ThreadStatus
@@ -101,7 +102,7 @@ export async function getAnonymousThreadByToken(
   const nowIso = new Date().toISOString()
 
   const threadRes = await supabaseRest<AnonymousThread[]>(
-    `anonymous_threads?token_hash=eq.${encodeURIComponent(tokenHash)}&expires_at=gt.${encodeURIComponent(nowIso)}&select=id,topic,reply_contact,status,created_at,last_activity_at,expires_at&limit=1`,
+    `anonymous_threads?token_hash=eq.${encodeURIComponent(tokenHash)}&expires_at=gt.${encodeURIComponent(nowIso)}&select=id,user_id,topic,reply_contact,status,created_at,last_activity_at,expires_at&limit=1`,
   )
 
   if (!threadRes.ok) {
@@ -189,7 +190,7 @@ export async function listStudioThreads(): Promise<
 > {
   const nowIso = new Date().toISOString()
   const threadsRes = await supabaseRest<AnonymousThread[]>(
-    `anonymous_threads?expires_at=gt.${encodeURIComponent(nowIso)}&select=id,topic,reply_contact,status,created_at,last_activity_at,expires_at&order=last_activity_at.desc&limit=100`,
+    `anonymous_threads?expires_at=gt.${encodeURIComponent(nowIso)}&select=id,user_id,topic,reply_contact,status,created_at,last_activity_at,expires_at&order=last_activity_at.desc&limit=100`,
   )
 
   if (!threadsRes.ok) {

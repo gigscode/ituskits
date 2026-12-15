@@ -648,6 +648,13 @@ export function AskInbox() {
                   Write it the way you would say it to a friend. I read every message, reply right here when time
                   allows, and answer common questions in my weekly videos.
                 </p>
+                <p className="text-sm leading-relaxed text-[#2C1A12]/80">
+                  Want chat history saved to an account?{' '}
+                  <Link href="/account" className="font-bold underline underline-offset-2">
+                    Create an account
+                  </Link>
+                  . Account chats are linked to your identity; this anonymous chat stays separate.
+                </p>
               </div>
 
               {/* Single-row scrollable topic chips */}

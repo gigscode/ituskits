@@ -31,8 +31,8 @@ export function StudioLoginForm({ configured }: { configured: boolean }) {
     <div className="flex flex-col gap-6 rounded-[28px_14px_30px_16px] border border-border bg-card p-6 shadow-sm sm:p-8">
       {!configured ? (
         <p role="alert" className="rounded-lg border border-destructive/40 bg-destructive/10 p-4 text-sm font-medium text-destructive">
-          Add SUPABASE_URL, SUPABASE_ANON_KEY, SUPABASE_SERVICE_ROLE_KEY, and ADMIN_EMAIL to your environment
-          variables and create your admin user in Supabase Auth to unlock the studio.
+          Configure Supabase Auth and the server-side service role key, then assign your account the super_admin role
+          in user_roles to unlock the studio.
         </p>
       ) : null}
 

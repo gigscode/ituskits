@@ -3,7 +3,7 @@ import { SectionHeading } from '@/components/section-heading'
 
 export const metadata: Metadata = {
   title: 'Privacy policy',
-  description: 'How ITU SKITS handles the details you share when you subscribe, make a partnership enquiry or contact us.',
+  description: 'How ITU SKITS handles account-linked and anonymous messages, subscriptions and enquiries.',
   alternates: { canonical: '/privacy' },
 }
 
@@ -18,11 +18,26 @@ export default function PrivacyPage() {
             <li>Your email address and consent choice when you subscribe for updates.</li>
             <li>Your name, work email, company, website, enquiry type and project details when you send a partnership enquiry.</li>
             <li>Your name, email address and message when you contact us.</li>
+            <li>
+              If you create an account, your email address and account-linked conversations with the studio. These chats
+              are not anonymous. Anonymous messages remain separate and use a private recovery code instead.
+            </li>
           </ul>
         </section>
         <section className="flex flex-col gap-3">
           <h2 className="font-display text-2xl font-bold">How we use it</h2>
-          <p>We use these details only to send the updates you asked for and to respond to your enquiry. We do not sell your details.</p>
+          <p>
+            We use these details to provide the service you chose, manage account conversations, and respond to your
+            enquiries. Account conversations are visible to the studio admin; anonymous messages are kept separate. We
+            do not sell your details.
+          </p>
+        </section>
+        <section className="flex flex-col gap-3">
+          <h2 className="font-display text-2xl font-bold">Message retention</h2>
+          <p>
+            Anonymous and account-linked conversations are deleted 30 days after their last activity. To request
+            deletion sooner, contact us through the contact page.
+          </p>
         </section>
         <section className="flex flex-col gap-3">
           <h2 className="font-display text-2xl font-bold">Analytics</h2>

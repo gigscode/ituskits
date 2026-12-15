@@ -49,6 +49,9 @@ export function SiteHeader() {
         </nav>
 
         <div className="flex items-center gap-2">
+          <Link href="/account" className={cn(buttonVariants({ variant: 'outline', size: 'lg' }), 'h-10 px-3')}>
+            Account
+          </Link>
           <Link
             href="/shop#shop-free-download"
             className={cn(buttonVariants({ size: 'lg' }), 'hidden h-10 px-4 sm:inline-flex')}

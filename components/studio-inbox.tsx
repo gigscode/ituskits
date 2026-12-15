@@ -160,7 +160,7 @@ export function StudioInbox({ adminEmail, initialThreads, loadError = null }: St
       <header className="flex flex-wrap items-center justify-between gap-4 border-b border-border pb-6">
         <div className="flex flex-col gap-1">
           <p className="text-xs font-bold tracking-[0.16em] text-primary uppercase">Private studio</p>
-          <h1 className="font-display text-3xl font-extrabold sm:text-4xl">Anonymous Inbox</h1>
+          <h1 className="font-display text-3xl font-extrabold sm:text-4xl">Message Inbox</h1>
           <p className="text-sm text-muted-foreground">Signed in as {adminEmail}</p>
         </div>
 
@@ -394,7 +394,9 @@ export function StudioInbox({ adminEmail, initialThreads, loadError = null }: St
                       )}
                     >
                       <div className="flex items-center justify-between gap-4 text-xs font-bold tracking-wider uppercase opacity-75">
-                        <span>{isAdmin ? 'Itu - Wisdom (You)' : 'Anonymous sender'}</span>
+                        <span>
+                          {isAdmin ? 'Itu - Wisdom (You)' : activeThread.user_id ? 'Account user' : 'Anonymous sender'}
+                        </span>
                         <span>{formatStamp(msg.created_at)}</span>
                       </div>
                       <p className="whitespace-pre-wrap text-base leading-relaxed">{msg.body}</p>
@@ -405,7 +407,7 @@ export function StudioInbox({ adminEmail, initialThreads, loadError = null }: St
 
               <form onSubmit={handleSendReply} className="flex flex-col gap-3 border-t border-border pt-4">
                 <label htmlFor="studio-reply-body" className="text-sm font-semibold text-foreground">
-                  Reply in-app (sender sees this when they reopen /ask)
+                  Reply in-app (sender sees this in their conversation history)
                 </label>
                 <textarea
                   id="studio-reply-body"
