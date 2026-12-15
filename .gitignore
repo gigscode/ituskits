@@ -25,6 +25,16 @@ desktop.ini
 !.env.example
 !.env.*.example
 
+# credentials and private keys
+credentials.json
+*-credentials.json
+*service-account*.json
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+
 # vercel
 .vercel
 
