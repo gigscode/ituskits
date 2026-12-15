@@ -11,7 +11,25 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 }
 
-export default async function AccountPage() {
+type AccountPageProps = {
+  searchParams: Promise<{ notice?: string | string[]; auth?: string | string[] }>
+}
+
+export default async function AccountPage({ searchParams }: AccountPageProps) {
+  const params = await searchParams
+  const noticeKey = typeof params.notice === 'string' ? params.notice : ''
+  const authKey = typeof params.auth === 'string' ? params.auth : ''
+  const notice =
+    noticeKey === 'account-created'
+      ? { tone: 'success' as const, message: 'Account created. You can start a conversation below.' }
+      : noticeKey === 'confirm-email'
+        ? { tone: 'success' as const, message: 'Account created. Check your email to confirm your address, then sign in.' }
+        : noticeKey === 'signed-in'
+          ? { tone: 'success' as const, message: 'Signed in successfully.' }
+          : authKey === 'verification-failed'
+            ? { tone: 'error' as const, message: 'That confirmation link is invalid or expired. Try signing in or creating the account again.' }
+            : null
+
   const supabase = await createSupabaseServerClient()
   if (!supabase) {
     return (
@@ -27,7 +45,7 @@ export default async function AccountPage() {
   if (!data.user) {
     return (
       <main id="main" className="mx-auto flex w-full flex-1 items-center px-4 py-12 sm:px-6">
-        <AccountAuthForm />
+        <AccountAuthForm initialNotice={notice} />
       </main>
     )
   }
@@ -45,7 +63,7 @@ export default async function AccountPage() {
 
   return (
     <main id="main" className="mx-auto flex w-full max-w-6xl flex-1 flex-col px-4 py-8 sm:px-6 sm:py-12">
-      <AccountInbox email={data.user.email ?? ''} initialThreads={result.threads} />
+      <AccountInbox email={data.user.email ?? ''} initialThreads={result.threads} initialNotice={notice} />
     </main>
   )
 }

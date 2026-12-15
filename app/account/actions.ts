@@ -1,6 +1,8 @@
 'use server'
 
+import { headers } from 'next/headers'
 import { revalidatePath } from 'next/cache'
+import { redirect } from 'next/navigation'
 import { z } from 'zod'
 import { appendAccountFollowUp, createAccountThread, listAccountThreads } from '@/lib/account-threads'
 import { checkAskRateLimit } from '@/lib/ask-rate-limit'
@@ -14,7 +16,28 @@ const credentialsSchema = z.object({
   password: z.string().min(8, 'Password must be at least 8 characters.').max(128),
 })
 
-export type AccountAuthResult = { ok: true; message: string } | { ok: false; message: string }
+export type AccountAuthResult = { ok: false; message: string }
+
+async function getAuthCallbackUrl(): Promise<string> {
+  const requestHeaders = await headers()
+  const origin = requestHeaders.get('origin')
+  const host =
+    requestHeaders.get('x-forwarded-host')?.split(',')[0].trim() ||
+    requestHeaders.get('host')?.trim() ||
+    ''
+
+  if (origin && host) {
+    const parsedOrigin = z.url().safeParse(origin)
+    if (parsedOrigin.success) {
+      const originUrl = new URL(parsedOrigin.data)
+      if ((originUrl.protocol === 'http:' || originUrl.protocol === 'https:') && originUrl.host.toLowerCase() === host.toLowerCase()) {
+        return new URL('/auth/callback', originUrl).toString()
+      }
+    }
+  }
+
+  return absoluteUrl('/auth/callback')
+}
 
 export async function registerAccountAction(formData: FormData): Promise<AccountAuthResult> {
   const parsed = credentialsSchema.safeParse({
@@ -36,19 +59,13 @@ export async function registerAccountAction(formData: FormData): Promise<Account
   const { data, error } = await supabase.auth.signUp({
     email: parsed.data.email,
     password: parsed.data.password,
-    options: { emailRedirectTo: absoluteUrl('/auth/callback') },
+    options: { emailRedirectTo: await getAuthCallbackUrl() },
   })
   if (error) {
     return { ok: false, message: 'Could not create the account. Check the details and try again.' }
   }
 
-  revalidatePath('/account')
-  return {
-    ok: true,
-    message: data.session
-      ? 'Your account is ready. You can start an account-linked conversation.'
-      : 'Check your email to confirm your account, then sign in here.',
-  }
+  redirect(data.session ? '/account?notice=account-created' : '/account?notice=confirm-email')
 }
 
 export async function signInAccountAction(formData: FormData): Promise<AccountAuthResult> {
@@ -67,8 +84,7 @@ export async function signInAccountAction(formData: FormData): Promise<AccountAu
   const { error } = await supabase.auth.signInWithPassword(parsed.data)
   if (error) return { ok: false, message: 'Email or password is incorrect, or the email is not confirmed.' }
 
-  revalidatePath('/account')
-  return { ok: true, message: 'Signed in.' }
+  redirect('/account?notice=signed-in')
 }
 
 export async function signOutAccountAction(): Promise<void> {

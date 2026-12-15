@@ -36,9 +36,11 @@ function statusLabel(status: ThreadStatus): string {
 export function AccountInbox({
   email,
   initialThreads,
+  initialNotice,
 }: {
   email: string
   initialThreads: ThreadWithMessages[]
+  initialNotice?: { message: string; tone: 'success' | 'error' } | null
 }) {
   const router = useRouter()
   const [threads, setThreads] = useState(initialThreads)
@@ -63,7 +65,7 @@ export function AccountInbox({
       }
       setError(null)
       setThreads(result.threads)
-      if (selectedId && !result.threads.some((thread) => thread.id === selectedId)) {
+      if (!selectedId || !result.threads.some((thread) => thread.id === selectedId)) {
         setSelectedId(result.threads[0]?.id ?? null)
       }
     })
@@ -135,6 +137,20 @@ export function AccountInbox({
         These conversations are linked to your account and visible to the studio admin. They are deleted 30 days after
         the last activity. For anonymous messages, use the separate <a href="/ask" className="font-semibold underline">anonymous inbox</a>.
       </p>
+
+      {initialNotice ? (
+        <p
+          role={initialNotice.tone === 'success' ? 'status' : 'alert'}
+          aria-live={initialNotice.tone === 'success' ? 'polite' : 'assertive'}
+          className={`rounded-xl border p-3 text-sm font-medium ${
+            initialNotice.tone === 'success'
+              ? 'border-success/40 bg-success/10 text-foreground'
+              : 'border-destructive/40 bg-destructive/10 text-destructive'
+          }`}
+        >
+          {initialNotice.message}
+        </p>
+      ) : null}
 
       {error ? <p role="alert" className="text-sm font-semibold text-destructive">{error}</p> : null}
 

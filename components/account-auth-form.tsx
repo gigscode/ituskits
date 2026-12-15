@@ -1,14 +1,18 @@
 'use client'
 
 import Link from 'next/link'
-import { useRouter } from 'next/navigation'
 import { useState, useTransition, type FormEvent } from 'react'
+import { Eye, EyeOff } from 'lucide-react'
 import { registerAccountAction, signInAccountAction } from '@/app/account/actions'
 
-export function AccountAuthForm() {
-  const router = useRouter()
+export function AccountAuthForm({
+  initialNotice,
+}: {
+  initialNotice?: { message: string; tone: 'success' | 'error' } | null
+}) {
   const [mode, setMode] = useState<'sign-in' | 'sign-up'>('sign-up')
-  const [feedback, setFeedback] = useState<{ ok: boolean; message: string } | null>(null)
+  const [feedback, setFeedback] = useState<{ tone: 'success' | 'error'; message: string } | null>(initialNotice ?? null)
+  const [showPassword, setShowPassword] = useState(false)
   const [isPending, startTransition] = useTransition()
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -18,8 +22,7 @@ export function AccountAuthForm() {
     startTransition(async () => {
       const result =
         mode === 'sign-up' ? await registerAccountAction(formData) : await signInAccountAction(formData)
-      setFeedback(result)
-      if (result.ok) router.refresh()
+      setFeedback({ tone: 'error', message: result.message })
     })
   }
 
@@ -53,22 +56,41 @@ export function AccountAuthForm() {
         </label>
         <label className="flex flex-col gap-1.5 text-sm font-semibold">
           Password
-          <input
-            name="password"
-            type="password"
-            autoComplete={mode === 'sign-up' ? 'new-password' : 'current-password'}
-            minLength={8}
-            maxLength={128}
-            required
-            className="h-11 rounded-xl border border-input bg-background px-3 text-base font-normal outline-none focus-visible:border-ring"
-          />
+          <span className="relative">
+            <input
+              name="password"
+              type={showPassword ? 'text' : 'password'}
+              autoComplete={mode === 'sign-up' ? 'new-password' : 'current-password'}
+              minLength={8}
+              maxLength={128}
+              required
+              className="h-11 w-full rounded-xl border border-input bg-background px-3 pr-12 text-base font-normal outline-none focus-visible:border-ring"
+            />
+            <button
+              type="button"
+              onClick={() => setShowPassword((current) => !current)}
+              aria-label={showPassword ? 'Hide password' : 'Show password'}
+              aria-pressed={showPassword}
+              className="absolute inset-y-0 right-1 flex w-10 items-center justify-center rounded-full text-muted-foreground hover:bg-muted hover:text-foreground"
+            >
+              {showPassword ? <EyeOff className="size-4" aria-hidden="true" /> : <Eye className="size-4" aria-hidden="true" />}
+            </button>
+          </span>
           {mode === 'sign-up' ? (
             <span className="text-xs font-normal text-muted-foreground">Use at least 8 characters.</span>
           ) : null}
         </label>
 
         {feedback ? (
-          <p role={feedback.ok ? 'status' : 'alert'} className="text-sm font-medium text-foreground">
+          <p
+            role={feedback.tone === 'success' ? 'status' : 'alert'}
+            aria-live={feedback.tone === 'success' ? 'polite' : 'assertive'}
+            className={`rounded-xl border p-3 text-sm font-medium ${
+              feedback.tone === 'success'
+                ? 'border-success/40 bg-success/10 text-foreground'
+                : 'border-destructive/40 bg-destructive/10 text-destructive'
+            }`}
+          >
             {feedback.message}
           </p>
         ) : null}
@@ -89,6 +111,7 @@ export function AccountAuthForm() {
           onClick={() => {
             setMode((current) => (current === 'sign-up' ? 'sign-in' : 'sign-up'))
             setFeedback(null)
+            setShowPassword(false)
           }}
           className="font-bold text-foreground underline underline-offset-4"
         >
