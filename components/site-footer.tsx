@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { PwaInstallButton } from '@/components/pwa-install-button'
 import { SocialLinks } from '@/components/social-links'
 import { informationNavigation, primaryNavigation } from '@/lib/navigation'
 import { siteConfig } from '@/lib/site-config'
@@ -20,6 +21,7 @@ export function SiteFooter() {
               {siteConfig.contactEmail}
             </a>
           ) : null}
+          <PwaInstallButton />
           <SocialLinks />
         </div>
 
