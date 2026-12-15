@@ -6,6 +6,7 @@ import {
   deleteStudioThread,
   listStudioThreads,
   replyAsStudioAdmin,
+  studioThreadsLoadErrorMessage,
   updateStudioThreadStatus,
   type ThreadMessage,
   type ThreadStatus,
@@ -54,7 +55,7 @@ export async function refreshStudioThreadsAction(): Promise<
 
   const res = await listStudioThreads()
   if (!res.ok) {
-    return { ok: false, message: 'Could not load threads from Supabase.' }
+    return { ok: false, message: studioThreadsLoadErrorMessage(res) }
   }
 
   return { ok: true, threads: res.threads }

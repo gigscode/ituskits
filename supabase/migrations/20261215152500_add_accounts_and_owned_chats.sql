@@ -6,7 +6,8 @@ create table if not exists public.user_roles (
 
 alter table public.user_roles enable row level security;
 revoke all on table public.user_roles from public, anon, authenticated;
-grant all on table public.user_roles to service_role;
+revoke insert, update, delete, truncate, references, trigger on table public.user_roles from service_role;
+grant select on table public.user_roles to service_role;
 
 insert into public.user_roles (user_id, role)
 select id, 'user'
@@ -82,3 +83,7 @@ select cron.schedule(
   '0 * * * *',
   $$delete from public.anonymous_threads where expires_at <= now()$$
 );
+
+grant select, insert, update, delete on table public.anonymous_threads, public.anonymous_thread_messages to service_role;
+
+notify pgrst, 'reload schema';

@@ -185,8 +185,30 @@ export async function appendUserFollowUp(
   return { ok: true, thread: refreshed.thread }
 }
 
+export type StudioThreadsLoadFailure = {
+  ok: false
+  reason: 'not_configured' | 'failed'
+  status: number
+}
+
+export function studioThreadsLoadErrorMessage(error: StudioThreadsLoadFailure): string {
+  if (error.reason === 'not_configured') {
+    return 'Supabase server configuration is incomplete.'
+  }
+  if (error.status === 401 || error.status === 403) {
+    return 'Supabase denied access. Check the service-role key and table grants.'
+  }
+  if (error.status === 400 || error.status === 404) {
+    return 'Supabase could not find the expected database schema. Apply the migrations and reload the schema cache.'
+  }
+  if (error.status === 0 || error.status >= 500) {
+    return 'Supabase is temporarily unavailable. Please try again after maintenance.'
+  }
+  return `Could not load conversations from Supabase (HTTP ${error.status}).`
+}
+
 export async function listStudioThreads(): Promise<
-  { ok: true; threads: ThreadWithMessages[] } | { ok: false; reason: 'not_configured' | 'failed' }
+  { ok: true; threads: ThreadWithMessages[] } | StudioThreadsLoadFailure
 > {
   const nowIso = new Date().toISOString()
   const threadsRes = await supabaseRest<AnonymousThread[]>(
@@ -194,7 +216,7 @@ export async function listStudioThreads(): Promise<
   )
 
   if (!threadsRes.ok) {
-    return { ok: false, reason: threadsRes.reason }
+    return { ok: false, reason: threadsRes.reason, status: threadsRes.status }
   }
 
   const threads = threadsRes.data ?? []
@@ -208,7 +230,7 @@ export async function listStudioThreads(): Promise<
   )
 
   if (!messagesRes.ok) {
-    return { ok: false, reason: messagesRes.reason }
+    return { ok: false, reason: messagesRes.reason, status: messagesRes.status }
   }
 
   const byThread = new Map<string, ThreadMessage[]>()

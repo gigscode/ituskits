@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { StudioInbox } from '@/components/studio-inbox'
 import { StudioLoginForm } from '@/components/studio-login-form'
 import { buttonVariants } from '@/components/ui/button'
-import { listStudioThreads } from '@/lib/ask-threads'
+import { listStudioThreads, studioThreadsLoadErrorMessage } from '@/lib/ask-threads'
 import { getStudioAdmin, isStudioConfigured } from '@/lib/studio-auth'
 import { cn } from '@/lib/utils'
 
@@ -46,7 +46,7 @@ export default async function StudioPage() {
       <StudioInbox
         adminEmail={admin.email}
         initialThreads={threadsRes.ok ? threadsRes.threads : []}
-        loadError={!threadsRes.ok ? 'Could not load conversations from Supabase.' : null}
+        loadError={!threadsRes.ok ? studioThreadsLoadErrorMessage(threadsRes) : null}
       />
     </main>
   )
