@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'ituskits-shell-v2'
+const CACHE_VERSION = 'ituskits-shell-v3'
 const PRECACHE_URLS = [
   '/favicon/android-chrome-192x192.png',
   '/favicon/android-chrome-512x512.png',
@@ -34,7 +34,12 @@ self.addEventListener('fetch', (event) => {
 
   const url = new URL(request.url)
   if (url.origin !== self.location.origin) return
-  if (url.pathname.startsWith('/studio') || url.pathname.startsWith('/api')) return
+  if (
+    url.pathname.startsWith('/auth') ||
+    url.pathname.startsWith('/account') ||
+    url.pathname.startsWith('/studio') ||
+    url.pathname.startsWith('/api')
+  ) return
 
   if (request.mode === 'navigate') {
     event.respondWith(

@@ -266,22 +266,27 @@ export function AccountInbox({
                 ))}
               </ol>
               {canReply ? (
-                <form onSubmit={handleFollowUp} className="flex gap-2 border-t border-border p-3 sm:p-4">
-                  <HoneypotField />
-                  <textarea
-                    name="body"
-                    required
-                    maxLength={ASK_MAX_LENGTH}
-                    value={draft}
-                    onChange={(event) => setDraft(event.target.value)}
-                    rows={2}
-                    placeholder={`${THREAD_MAX_USER_MESSAGES - userMessageCount} follow-ups left`}
-                    aria-label="Write a follow-up"
-                    className="min-h-11 flex-1 resize-y rounded-xl border border-input bg-background px-3 py-2 text-sm outline-none focus-visible:border-ring"
-                  />
-                  <button type="submit" disabled={isPending} aria-label="Send follow-up" className={cn(buttonVariants({ size: 'icon' }), 'size-11')}>
-                    {isPending ? '...' : 'Send'}
-                  </button>
+                <form onSubmit={handleFollowUp} className="flex flex-col gap-2 border-t border-border p-3 sm:p-4">
+                  <p className="text-xs text-muted-foreground">
+                    {THREAD_MAX_USER_MESSAGES - userMessageCount} follow-ups left. Your first message counts toward the {THREAD_MAX_USER_MESSAGES}-message limit.
+                  </p>
+                  <div className="flex gap-2">
+                    <HoneypotField />
+                    <textarea
+                      name="body"
+                      required
+                      maxLength={ASK_MAX_LENGTH}
+                      value={draft}
+                      onChange={(event) => setDraft(event.target.value)}
+                      rows={2}
+                      placeholder="Write a follow-up"
+                      aria-label="Write a follow-up"
+                      className="min-h-11 flex-1 resize-y rounded-xl border border-input bg-background px-3 py-2 text-sm outline-none focus-visible:border-ring"
+                    />
+                    <button type="submit" disabled={isPending} aria-label="Send follow-up" className={cn(buttonVariants({ size: 'icon' }), 'size-11')}>
+                      {isPending ? '...' : 'Send'}
+                    </button>
+                  </div>
                 </form>
               ) : (
                 <p className="border-t border-border p-4 text-sm text-muted-foreground">
