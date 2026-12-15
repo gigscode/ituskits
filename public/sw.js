@@ -1,10 +1,14 @@
-const CACHE_NAME = 'ituskits-shell-v1'
-const PRECACHE_URLS = ['/', '/ask', '/favicon/android-chrome-192x192.png']
+const CACHE_VERSION = 'ituskits-shell-v2'
+const PRECACHE_URLS = [
+  '/favicon/android-chrome-192x192.png',
+  '/favicon/android-chrome-512x512.png',
+]
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(PRECACHE_URLS).catch(() => undefined)),
+    caches.open(CACHE_VERSION).then((cache) => cache.addAll(PRECACHE_URLS).catch(() => undefined)),
   )
+  // Force the waiting service worker to become the active service worker immediately.
   self.skipWaiting()
 })
 
@@ -12,12 +16,18 @@ self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches
       .keys()
-      .then((keys) => Promise.all(keys.filter((key) => key !== CACHE_NAME).map((key) => caches.delete(key)))),
+      .then((keys) => Promise.all(keys.filter((key) => key !== CACHE_VERSION).map((key) => caches.delete(key))))
+      .then(() => self.clients.claim()),
   )
-  self.clients.claim()
 })
 
-// Network-first for navigation and static fallback only; never cache /studio or POST/API actions.
+self.addEventListener('message', (event) => {
+  if (event.data && event.data.type === 'SKIP_WAITING') {
+    self.skipWaiting()
+  }
+})
+
+// Network-first with cache bypass for navigations; never cache /studio or /api.
 self.addEventListener('fetch', (event) => {
   const { request } = event
   if (request.method !== 'GET') return
@@ -28,7 +38,15 @@ self.addEventListener('fetch', (event) => {
 
   if (request.mode === 'navigate') {
     event.respondWith(
-      fetch(request).catch(() => caches.match(request).then((cached) => cached || caches.match('/'))),
+      fetch(new Request(request.url, { cache: 'no-store' }))
+        .then((response) => {
+          if (response.ok) {
+            const copy = response.clone()
+            caches.open(CACHE_VERSION).then((cache) => cache.put(request, copy)).catch(() => undefined)
+          }
+          return response
+        })
+        .catch(() => caches.match(request).then((cached) => cached || caches.match('/'))),
     )
   }
 })
