@@ -1,5 +1,10 @@
 import { z } from 'zod'
 import {
+  ASK_MAX_LENGTH,
+  ASK_MIN_LENGTH,
+  askTopicOptions,
+} from '@/lib/ask-options'
+import {
   budgetRangeOptions,
   contactEnquiryTypeOptions,
   partnershipTypeOptions,
@@ -75,4 +80,60 @@ export const contactSchema = z.object({
     .trim()
     .min(10, 'Tell us a little more (at least 10 characters)')
     .max(3000, 'Message must be 3,000 characters or fewer'),
+})
+
+const optionalReplyContactField = z
+  .string()
+  .trim()
+  .max(254, 'Reply contact must be 254 characters or fewer')
+  .refine(
+    (value) => {
+      if (value === '') return true
+      const isEmail = z.email().safeParse(value).success
+      const digits = value.replace(/\D/g, '')
+      const isPhone = /^[\d+\s()-]{7,25}$/.test(value) && digits.length >= 7 && digits.length <= 15
+      return isEmail || isPhone
+    },
+    'Enter a valid email address or WhatsApp number, or leave this blank',
+  )
+
+export const askSchema = z.object({
+  message: z.preprocess(
+    (value) => (typeof value === 'string' ? value : ''),
+    z
+      .string()
+      .trim()
+      .min(1, 'Please write something before you send.')
+      .min(ASK_MIN_LENGTH, 'Please add a little more so I can understand what you are going through.')
+      .max(
+        ASK_MAX_LENGTH,
+        `Your message is too long. Please shorten it to ${ASK_MAX_LENGTH.toLocaleString()} characters or fewer.`,
+      ),
+  ),
+  topic: z.preprocess(
+    (value) => (typeof value === 'string' ? value : ''),
+    z.string().refine((value) => value === '' || isOneOf(askTopicOptions)(value), 'Choose a valid topic'),
+  ),
+  replyContact: z.preprocess(
+    (value) => (typeof value === 'string' ? value : ''),
+    optionalReplyContactField,
+  ),
+  agreed: z.preprocess(
+    (value) => value === 'on',
+    z.literal(true, 'Please tick the box to continue.'),
+  ),
+})
+
+export const askFollowUpSchema = z.object({
+  body: z.preprocess(
+    (value) => (typeof value === 'string' ? value : ''),
+    z
+      .string()
+      .trim()
+      .min(1, 'Please write something before you send.')
+      .max(
+        ASK_MAX_LENGTH,
+        `Your message is too long. Please shorten it to ${ASK_MAX_LENGTH.toLocaleString()} characters or fewer.`,
+      ),
+  ),
 })

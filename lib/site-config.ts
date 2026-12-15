@@ -15,7 +15,7 @@ export const siteConfig = {
     'animation training',
     'animated life wisdom',
   ],
-  contactEmail: '',
+  contactEmail: 'ituwaafrica@gmail.com',
   whatsappCommunityUrl: '',
   mediaKitUrl: '',
   youtubeChannelId: 'UCIqXu066idXR5QMkwvteWgw',
