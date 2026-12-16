@@ -46,3 +46,8 @@ create index if not exists flash_sale_events_type_source_idx
 -- All reads/writes go through verified server actions, webhooks, and super_admin studio queries.
 alter table public.flash_sale_orders enable row level security;
 alter table public.flash_sale_events enable row level security;
+
+grant select, insert, update on table public.flash_sale_orders to service_role;
+grant select, insert on table public.flash_sale_events to service_role;
+
+notify pgrst, 'reload schema';

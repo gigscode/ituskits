@@ -65,6 +65,20 @@ export type StudioSalesSummary = {
   recentPaidOrders: FlashSaleOrder[]
 }
 
+function describeSalesRequestFailure(result: {
+  ok: false
+  status: number
+  reason: 'not_configured' | 'failed'
+}): string {
+  if (result.reason === 'not_configured') return 'server Supabase configuration is missing'
+  if (result.status === 404) return 'table not found (HTTP 404)'
+  if (result.status === 403) return 'database access denied (HTTP 403)'
+  if (result.status === 401) {
+    return 'Supabase rejected the API credentials (HTTP 401)'
+  }
+  return `request failed (HTTP ${result.status || 'unknown'})`
+}
+
 export function normalizeSourceLabel(rawSource: string | null | undefined): string {
   const cleaned = (rawSource ?? '').trim().toLowerCase()
   if (!cleaned) return 'Direct / Other'
@@ -222,9 +236,13 @@ export async function getStudioSalesSummary(): Promise<
   ])
 
   if (!ordersRes.ok || !eventsRes.ok) {
+    const failures: string[] = []
+    if (!ordersRes.ok) failures.push(`orders table: ${describeSalesRequestFailure(ordersRes)}`)
+    if (!eventsRes.ok) failures.push(`events table: ${describeSalesRequestFailure(eventsRes)}`)
+
     return {
       ok: false,
-      message: 'Could not load flash sale orders yet. Run the 20261216_create_flash_sale.sql migration in Supabase.',
+      message: `Could not load flash-sale data (${failures.join('; ')}). Confirm the Supabase project and server key match, and that service_role has table permissions.`,
     }
   }
 
