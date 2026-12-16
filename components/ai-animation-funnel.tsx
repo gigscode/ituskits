@@ -81,7 +81,7 @@ const faqItems = [
   {
     question: 'How do I get access after paying?',
     answer:
-      'Immediately after payment confirmation, you get the link to join the private cohort WhatsApp group plus a confirmation email with your onboarding receipt. Training runs across 3 days with lifelong mentorship.',
+      'Immediately after payment confirmation, you get the link right on your screen to join the private cohort WhatsApp group along with your payment receipt. Training runs across 3 days with lifelong mentorship.',
   },
   {
     question: 'How long do I have access?',

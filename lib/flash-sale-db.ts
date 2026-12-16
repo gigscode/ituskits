@@ -1,4 +1,3 @@
-import { sendFlashSaleConfirmationEmail } from '@/lib/email'
 import { FLASH_SALE_OFFER } from '@/lib/flash-sale-config'
 import { supabaseRest } from '@/lib/supabase-rest'
 
@@ -205,23 +204,6 @@ export async function confirmOrderPaidIdempotent(
         referrer: currentOrder.referrer,
       },
     })
-  }
-
-  if (!currentOrder.email_sent_at) {
-    const emailRes = await sendFlashSaleConfirmationEmail({
-      toEmail: currentOrder.email,
-      fullName: currentOrder.full_name,
-      amountNgn: currentOrder.amount_ngn,
-      reference: currentOrder.payment_reference ?? paymentReference,
-      paidAtIso: currentOrder.paid_at ?? nowIso,
-    })
-
-    if (emailRes.ok) {
-      await supabaseRest(`flash_sale_orders?id=eq.${encodeURIComponent(currentOrder.id)}`, {
-        method: 'PATCH',
-        body: JSON.stringify({ email_sent_at: new Date().toISOString() }),
-      })
-    }
   }
 
   return currentOrder

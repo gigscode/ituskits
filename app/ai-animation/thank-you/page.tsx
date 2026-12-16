@@ -120,8 +120,8 @@ export default async function AiAnimationThankYouPage({ searchParams }: ThankYou
               </div>
             </li>
             <li>
-              Check your email (<span className="font-semibold">{order.email}</span>) for your confirmation receipt and
-              onboarding steps.
+              Save or screenshot your payment receipt below (<span className="font-semibold">{order.email}</span>) for
+              your records.
             </li>
             <li>
               Need help? Email{' '}
