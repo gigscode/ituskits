@@ -336,8 +336,8 @@ export function AiAnimationFunnel({ initialPricing, checkoutNotice = null }: AiA
 
           <div className="relative aspect-video overflow-hidden rounded-[28px_14px_32px_16px] border border-border bg-card shadow-sm">
             <Image
-              src="/images/editorial/story-studio.jpg"
-              alt="AI Animation Starter studio workspace preview"
+              src="/hero.png"
+              alt="Year-end AI animation flash sale"
               fill
               priority
               sizes="(min-width: 768px) 42vw, 100vw"
