@@ -38,7 +38,8 @@ self.addEventListener('fetch', (event) => {
     url.pathname.startsWith('/auth') ||
     url.pathname.startsWith('/account') ||
     url.pathname.startsWith('/studio') ||
-    url.pathname.startsWith('/api')
+    url.pathname.startsWith('/api') ||
+    url.pathname.startsWith('/ai-animation/thank-you')
   ) return
 
   if (request.mode === 'navigate') {

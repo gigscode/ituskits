@@ -135,3 +135,22 @@ export const askFollowUpSchema = z.object({
       ),
   ),
 })
+
+export const flashSaleCheckoutSchema = z.object({
+  fullName: nameField,
+  email: emailField,
+  whatsapp: z
+    .string()
+    .trim()
+    .refine(
+      (value) => {
+        const digits = value.replace(/\D/g, '')
+        return /^[\d+\s()-]{7,25}$/.test(value) && digits.length >= 10 && digits.length <= 15
+      },
+      'Enter a valid WhatsApp phone number (e.g. 08012345678 or +2348012345678)',
+    ),
+  agreed: z.preprocess(
+    (value) => value === 'on',
+    z.literal(true, 'Please agree to the Terms and Privacy Notice to continue.'),
+  ),
+})

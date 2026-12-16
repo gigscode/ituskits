@@ -2,7 +2,20 @@ import type { MetadataRoute } from 'next'
 import { getCharacters } from '@/lib/content/queries'
 import { absoluteUrl } from '@/lib/site-config'
 
-const staticPaths = ['/', '/ask', '/characters', '/about', '/community', '/shop', '/partnerships', '/contact', '/privacy', '/terms']
+const staticPaths = [
+  '/',
+  '/ai-animation',
+  '/ask',
+  '/characters',
+  '/about',
+  '/community',
+  '/shop',
+  '/partnerships',
+  '/contact',
+  '/privacy',
+  '/terms',
+  '/refund-policy',
+]
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [

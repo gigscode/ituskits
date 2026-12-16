@@ -1,9 +1,10 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { StudioInbox } from '@/components/studio-inbox'
+import { StudioDashboard } from '@/components/studio-dashboard'
 import { StudioLoginForm } from '@/components/studio-login-form'
 import { buttonVariants } from '@/components/ui/button'
 import { listStudioThreads, studioThreadsLoadErrorMessage } from '@/lib/ask-threads'
+import { getStudioSalesSummary } from '@/lib/flash-sale-db'
 import { getStudioAdmin, isStudioConfigured } from '@/lib/studio-auth'
 import { cn } from '@/lib/utils'
 
@@ -39,14 +40,16 @@ export default async function StudioPage() {
     )
   }
 
-  const threadsRes = await listStudioThreads()
+  const [threadsRes, salesRes] = await Promise.all([listStudioThreads(), getStudioSalesSummary()])
 
   return (
     <main id="main" className="mx-auto flex min-h-screen w-full max-w-6xl flex-col gap-8 px-4 py-10 sm:px-6 sm:py-14">
-      <StudioInbox
+      <StudioDashboard
         adminEmail={admin.email}
         initialThreads={threadsRes.ok ? threadsRes.threads : []}
-        loadError={!threadsRes.ok ? studioThreadsLoadErrorMessage(threadsRes) : null}
+        threadsError={!threadsRes.ok ? studioThreadsLoadErrorMessage(threadsRes) : null}
+        salesSummary={salesRes.ok ? salesRes.summary : null}
+        salesError={!salesRes.ok ? salesRes.message : null}
       />
     </main>
   )
