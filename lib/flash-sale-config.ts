@@ -8,7 +8,6 @@ export const REGULAR_PRICE_NGN = 20000
 export const FLASH_SALE_OFFER = {
   productName: 'AI Animation Starter',
   instructorName: 'Itu - Wisdom',
-  trainingStartDate: 'December 28, 2026',
   whatsappGroupUrl: 'https://chat.whatsapp.com/JbgrpURJXANGHqxyLutdgb?s=sh&p=a&iam=2',
   supportEmail: 'ituwaafrica@gmail.com',
   supportWhatsapp: '07018643642',

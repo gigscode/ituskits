@@ -96,8 +96,8 @@ export default async function AiAnimationThankYouPage({ searchParams }: ThankYou
             You&apos;re in. Welcome.
           </h1>
           <p className="text-lg leading-relaxed text-foreground/85">
-            Thank you, {order.full_name}. Your seat is confirmed for the 3-day training starting{' '}
-            {FLASH_SALE_OFFER.trainingStartDate} and lifetime mentorship.
+            Thank you, {order.full_name}. Your enrollment is confirmed for our ongoing 3-day training and lifetime
+            mentorship.
           </p>
         </div>
 

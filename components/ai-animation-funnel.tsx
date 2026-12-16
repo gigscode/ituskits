@@ -81,7 +81,7 @@ const faqItems = [
   {
     question: 'How do I get access after paying?',
     answer:
-      `Immediately after payment confirmation, you get the link right on your screen to join the private cohort WhatsApp group along with your payment receipt. The 3-day training starts ${FLASH_SALE_OFFER.trainingStartDate}, with lifelong mentorship.`,
+      'Immediately after payment confirmation, you get the link right on your screen to join the private cohort WhatsApp group and access the ongoing 3-day training, with lifelong mentorship.',
   },
   {
     question: 'How long do I have access?',
@@ -234,8 +234,8 @@ export function AiAnimationFunnel({ initialPricing, checkoutNotice = null }: AiA
           {pricing.isFlashActive ? (
             <>
               <p className="text-xs font-bold leading-snug sm:text-sm">
-                Year-End Flash Price: {formatNaira(10000)} (normal price {formatNaira(20000)}). Ends December 31, 11:59
-                PM.
+                Flash sale: {formatNaira(10000)} through December 31, 2026 at 11:59 PM WAT. After that, the price is{' '}
+                {formatNaira(20000)}.
               </p>
               {countdown ? (
                 <div
@@ -250,7 +250,9 @@ export function AiAnimationFunnel({ initialPricing, checkoutNotice = null }: AiA
               ) : null}
             </>
           ) : (
-            <p className="text-sm font-bold">The year-end price has ended.</p>
+            <p className="text-sm font-bold">
+              The flash sale has ended. The current enrollment price is {pricing.amountFormatted}.
+            </p>
           )}
         </div>
       </div>
@@ -298,14 +300,14 @@ export function AiAnimationFunnel({ initialPricing, checkoutNotice = null }: AiA
         <section className="mx-auto grid w-full max-w-5xl items-center gap-8 px-4 pt-10 pb-12 sm:px-6 sm:pt-14 md:grid-cols-[1.1fr_0.9fr] md:py-16">
           <div className="flex flex-col gap-5">
             <p className="inline-flex w-fit items-center gap-2 rounded-full bg-[#FFBA38]/35 px-3.5 py-1 text-xs font-extrabold tracking-wider text-[#2C1A12] uppercase">
-              Starts {FLASH_SALE_OFFER.trainingStartDate} • 3-day training + lifetime mentorship •{' '}
+              Ongoing 3-day training + lifetime mentorship •{' '}
               {FLASH_SALE_OFFER.instructorName}
             </p>
             <h1 className="font-display text-4xl leading-[1.05] font-extrabold tracking-tight text-balance text-foreground sm:text-5xl lg:text-6xl">
               Don&apos;t carry 2026&apos;s money complaint into 2027.
             </h1>
             <p className="text-lg leading-relaxed text-pretty text-foreground/85 sm:text-xl">
-              Learn AI animation from scratch and build a skill people hire for. Start before the year ends.
+              Learn AI animation from scratch and build a skill people hire for. Join the ongoing training today.
             </p>
             <div className="flex flex-col gap-3 pt-1 sm:flex-row sm:items-center">
               <button
