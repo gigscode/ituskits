@@ -100,18 +100,32 @@ export async function getBachsCheckoutSession(
   }
 }
 
-export function isBachsSessionPaid(session: BachsCheckoutSession, expectedAmountNgn: number): boolean {
-  const statusOk = session.status === 'complete' || session.status === 'completed'
-  const paymentStatusOk = session.payment_status === 'paid' || session.payment_status === 'succeeded'
-  const currencyOk = !session.pricing?.currency || session.pricing.currency.toUpperCase() === 'NGN'
+export function isBachsSessionPaid(
+  session: BachsCheckoutSession,
+  expectedAmountNgn: number,
+  expectedCurrency: string,
+): boolean {
+  const paymentStatus = session.payment_status?.trim().toLowerCase()
+  const paymentStatusOk = paymentStatus === 'paid' || paymentStatus === 'succeeded'
+  const rawAmount = session.pricing?.amount
+  const amount =
+    typeof rawAmount === 'number'
+      ? rawAmount
+      : typeof rawAmount === 'string' && /^\d+(?:\.\d{1,2})?$/.test(rawAmount.trim())
+        ? Number(rawAmount)
+        : Number.NaN
+  const expectedCurrencyCode = expectedCurrency.trim().toUpperCase()
+  const currency = session.pricing?.currency?.trim().toUpperCase()
 
-  let amountOk = true
-  if (session.pricing?.amount !== undefined) {
-    const numeric = Number(session.pricing.amount)
-    amountOk = Number.isFinite(numeric) && Math.round(numeric) >= expectedAmountNgn
-  }
-
-  return (statusOk || paymentStatusOk) && session.payment_status !== 'unpaid' && currencyOk && amountOk
+  return (
+    paymentStatusOk &&
+    Number.isFinite(amount) &&
+    Number.isFinite(expectedAmountNgn) &&
+    expectedAmountNgn > 0 &&
+    amount === expectedAmountNgn &&
+    Boolean(expectedCurrencyCode) &&
+    currency === expectedCurrencyCode
+  )
 }
 
 function safeHexEqual(a: string, b: string): boolean {

@@ -37,7 +37,7 @@ export default async function AiAnimationThankYouPage({ searchParams }: ThankYou
       if (!sessionRes.ok) {
         verificationFailedMessage =
           'We are still confirming your payment with Bachs. If you were debited, wait a moment and refresh this page.'
-      } else if (isBachsSessionPaid(sessionRes.session, order.amount_ngn)) {
+      } else if (isBachsSessionPaid(sessionRes.session, order.amount_ngn, order.currency)) {
         order = await confirmOrderPaidIdempotent(order, sessionRes.session.id)
       } else {
         verificationFailedMessage =
