@@ -30,6 +30,7 @@ function formatStamp(iso: string): string {
       day: 'numeric',
       hour: 'numeric',
       minute: '2-digit',
+      timeZone: 'Africa/Lagos',
     }).format(new Date(iso))
   } catch {
     return ''
@@ -421,7 +422,7 @@ export function StudioInbox({ adminEmail, initialThreads, loadError = null }: St
                 />
                 <div className="flex items-center justify-between gap-4">
                   <span className="text-xs text-muted-foreground">
-                    {(ASK_MAX_LENGTH - replyText.length).toLocaleString()} characters left
+                    {(ASK_MAX_LENGTH - replyText.length).toLocaleString('en-NG')} characters left
                   </span>
                   <button
                     type="submit"
