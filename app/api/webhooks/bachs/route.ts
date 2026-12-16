@@ -54,7 +54,7 @@ export async function POST(request: Request) {
     (orderId ? await getOrderById(orderId) : null) ??
     (sessionId ? await getOrderBySessionId(sessionId) : null)
 
-  if (!order) {
+  if (!order || order.payment_provider !== 'bachs') {
     return NextResponse.json({ received: true })
   }
 

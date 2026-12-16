@@ -5,6 +5,7 @@ import { buttonVariants } from '@/components/ui/button'
 import { getBachsCheckoutSession, isBachsSessionPaid } from '@/lib/bachs'
 import { FLASH_SALE_OFFER, formatNaira } from '@/lib/flash-sale-config'
 import { confirmOrderPaidIdempotent, getOrderById, type FlashSaleOrder } from '@/lib/flash-sale-db'
+import { isPaystackTransactionPaid, verifyPaystackTransaction } from '@/lib/paystack'
 import { cn } from '@/lib/utils'
 
 export const dynamic = 'force-dynamic'
@@ -30,19 +31,38 @@ export default async function AiAnimationThankYouPage({ searchParams }: ThankYou
   if (!order) {
     verificationFailedMessage = 'We could not find this order reference. Please check the link or contact support.'
   } else if (order.status !== 'paid') {
-    if (!order.bachs_session_id) {
-      verificationFailedMessage = 'Your checkout session is missing. Please try paying again from the offer page.'
-    } else {
-      const sessionRes = await getBachsCheckoutSession(order.bachs_session_id)
-      if (!sessionRes.ok) {
-        verificationFailedMessage =
-          'We are still confirming your payment with Bachs. If you were debited, wait a moment and refresh this page.'
-      } else if (isBachsSessionPaid(sessionRes.session, order.amount_ngn, order.currency)) {
-        order = await confirmOrderPaidIdempotent(order, sessionRes.session.id)
+    if (order.payment_provider === 'paystack') {
+      if (!order.payment_reference) {
+        verificationFailedMessage = 'Your payment reference is missing. Please contact support.'
       } else {
-        verificationFailedMessage =
-          'Your payment has not been confirmed yet. If you completed a bank transfer, wait a few seconds and refresh, or return to try again.'
+        const verification = await verifyPaystackTransaction(order.payment_reference)
+        if (!verification.ok) {
+          verificationFailedMessage =
+            'We are still confirming your payment with Paystack. If you were debited, wait a moment and refresh this page.'
+        } else if (isPaystackTransactionPaid(verification.transaction, order)) {
+          order = await confirmOrderPaidIdempotent(order, verification.transaction.reference)
+        } else {
+          verificationFailedMessage =
+            'Your payment has not been confirmed yet. If you completed a bank transfer, wait a few seconds and refresh, or return to try again.'
+        }
       }
+    } else if (order.payment_provider === 'bachs') {
+      if (!order.bachs_session_id) {
+        verificationFailedMessage = 'Your Bachs checkout session is missing. Please contact support.'
+      } else {
+        const sessionRes = await getBachsCheckoutSession(order.bachs_session_id)
+        if (!sessionRes.ok) {
+          verificationFailedMessage =
+            'We are still confirming your payment with Bachs. If you were debited, wait a moment and refresh this page.'
+        } else if (isBachsSessionPaid(sessionRes.session, order.amount_ngn, order.currency)) {
+          order = await confirmOrderPaidIdempotent(order, sessionRes.session.id)
+        } else {
+          verificationFailedMessage =
+            'Your payment has not been confirmed yet. If you completed a bank transfer, wait a few seconds and refresh, or return to try again.'
+        }
+      }
+    } else {
+      verificationFailedMessage = 'We could not identify this payment provider. Please contact support.'
     }
   }
 

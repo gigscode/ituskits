@@ -505,7 +505,7 @@ export function AiAnimationFunnel({ initialPricing, checkoutNotice = null }: AiA
 
             <p className="flex items-center gap-1.5 text-xs text-[#FAF5EE]/80">
               <Lock className="size-3.5" aria-hidden="true" />
-              Secure Naira card or bank transfer checkout via Bachs
+              Secure checkout via Paystack
             </p>
           </div>
         </section>
@@ -711,7 +711,7 @@ export function AiAnimationFunnel({ initialPricing, checkoutNotice = null }: AiA
                   'h-12 w-full rounded-full text-base font-extrabold shadow-sm',
                 )}
               >
-                {isPending ? 'Connecting to Bachs...' : `Pay ${pricing.amountFormatted} with Bachs`}
+                {isPending ? 'Connecting to Paystack...' : `Pay ${pricing.amountFormatted} with Paystack`}
               </button>
             </form>
           </div>

@@ -108,7 +108,7 @@ export async function createPendingOrder(input: {
       amount_ngn: input.amountNgn,
       currency: 'NGN',
       status: 'pending',
-      payment_provider: 'bachs',
+      payment_provider: 'paystack',
       utm_source: input.utm.utmSource,
       utm_medium: input.utm.utmMedium,
       utm_campaign: input.utm.utmCampaign,
@@ -135,9 +135,28 @@ export async function attachBachsSessionToOrder(orderId: string, sessionId: stri
   return res.ok
 }
 
+export async function attachPaystackReferenceToOrder(orderId: string, reference: string): Promise<boolean> {
+  const res = await supabaseRest(`flash_sale_orders?id=eq.${encodeURIComponent(orderId)}`, {
+    method: 'PATCH',
+    body: JSON.stringify({
+      payment_provider: 'paystack',
+      payment_reference: reference,
+      updated_at: new Date().toISOString(),
+    }),
+  })
+  return res.ok
+}
+
 export async function getOrderById(orderId: string): Promise<FlashSaleOrder | null> {
   const res = await supabaseRest<FlashSaleOrder[]>(
     `flash_sale_orders?id=eq.${encodeURIComponent(orderId)}&select=*&limit=1`,
+  )
+  return res.ok ? res.data?.[0] ?? null : null
+}
+
+export async function getOrderByPaymentReference(reference: string): Promise<FlashSaleOrder | null> {
+  const res = await supabaseRest<FlashSaleOrder[]>(
+    `flash_sale_orders?payment_reference=eq.${encodeURIComponent(reference)}&select=*&limit=1`,
   )
   return res.ok ? res.data?.[0] ?? null : null
 }

@@ -8,7 +8,7 @@ create table if not exists public.flash_sale_orders (
   amount_ngn integer not null check (amount_ngn in (10000, 20000)),
   currency text not null default 'NGN',
   status text not null default 'pending' check (status in ('pending', 'paid', 'failed', 'cancelled')),
-  payment_provider text not null default 'bachs',
+  payment_provider text not null default 'paystack',
   bachs_session_id text unique,
   payment_reference text unique,
   utm_source text,
@@ -46,6 +46,7 @@ create index if not exists flash_sale_events_type_source_idx
 -- All reads/writes go through verified server actions, webhooks, and super_admin studio queries.
 alter table public.flash_sale_orders enable row level security;
 alter table public.flash_sale_events enable row level security;
+alter table public.flash_sale_orders alter column payment_provider set default 'paystack';
 
 grant select, insert, update on table public.flash_sale_orders to service_role;
 grant select, insert on table public.flash_sale_events to service_role;

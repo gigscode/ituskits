@@ -1,10 +1,10 @@
 'use server'
 
 import { z } from 'zod'
-import { createBachsCheckoutSession } from '@/lib/bachs'
 import { getOfferPricingAt } from '@/lib/flash-sale-config'
+import { initializePaystackTransaction, isPaystackConfigured } from '@/lib/paystack'
 import {
-  attachBachsSessionToOrder,
+  attachPaystackReferenceToOrder,
   createPendingOrder,
   recordFlashSaleEvent,
   type FlashSaleEventType,
@@ -67,6 +67,10 @@ export async function startFlashSaleCheckoutAction(formData: FormData): Promise<
     return { ok: false, message: firstError, fieldErrors }
   }
 
+  if (!isPaystackConfigured()) {
+    return { ok: false, message: 'Payments are temporarily unavailable. Please try again later or contact support.' }
+  }
+
   const utm = readUtmFromFormData(formData)
 
   // Always compute price strictly on the server against fixed WAT deadline.
@@ -90,13 +94,17 @@ export async function startFlashSaleCheckoutAction(formData: FormData): Promise<
   const order = created.order
   const baseSiteUrl = siteUrl.replace(/\/+$/, '')
   const successUrl = `${baseSiteUrl}/ai-animation/thank-you?order=${encodeURIComponent(order.id)}`
-  const cancelUrl = `${baseSiteUrl}/ai-animation?checkout=cancelled&order=${encodeURIComponent(order.id)}`
+  const reference = `ITUSKITS${order.id.replace(/-/g, '').toUpperCase()}`
 
-  const sessionRes = await createBachsCheckoutSession({
+  if (!(await attachPaystackReferenceToOrder(order.id, reference))) {
+    return { ok: false, message: 'Could not prepare your payment. Please try again.' }
+  }
+
+  const paystackRes = await initializePaystackTransaction({
     amountNgn: pricing.amountNgn,
-    orderId: order.id,
-    successUrl,
-    cancelUrl,
+    email: order.email,
+    reference,
+    callbackUrl: successUrl,
     metadata: {
       order_id: order.id,
       buyer_name: order.full_name,
@@ -108,16 +116,15 @@ export async function startFlashSaleCheckoutAction(formData: FormData): Promise<
     },
   })
 
-  if (!sessionRes.ok) {
-    return { ok: false, message: sessionRes.message }
+  if (!paystackRes.ok) {
+    return { ok: false, message: paystackRes.message }
   }
 
-  await attachBachsSessionToOrder(order.id, sessionRes.session.id)
   await recordFlashSaleEvent({
     eventType: 'checkout_started',
     utm,
     orderId: order.id,
   }).catch(() => undefined)
 
-  return { ok: true, checkoutUrl: sessionRes.session.checkout_url }
+  return { ok: true, checkoutUrl: paystackRes.authorizationUrl }
 }
