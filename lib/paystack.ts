@@ -17,6 +17,11 @@ function getPaystackSecretKey(): string {
   return (process.env.PAYSTACK_SECRET_KEY ?? '').trim()
 }
 
+export function getPaystackFallbackPaymentUrl(): string | null {
+  const url = (process.env.PAYSTACK_FALLBACK_PAYMENT_URL ?? '').trim()
+  return url || null
+}
+
 export function isPaystackConfigured(): boolean {
   return Boolean(getPaystackSecretKey())
 }

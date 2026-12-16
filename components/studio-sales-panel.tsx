@@ -19,20 +19,46 @@ function formatDate(iso: string | null): string {
 export function StudioSalesPanel({
   summary,
   error,
+  fallbackPaymentUrl,
 }: {
   summary: StudioSalesSummary | null
   error?: string | null
+  fallbackPaymentUrl: string | null
 }) {
+  const fallbackPayment = fallbackPaymentUrl ? (
+    <aside className="flex flex-col gap-3 rounded-2xl border border-[#FFBA38]/60 bg-[#FFBA38]/15 p-5">
+      <div>
+        <h2 className="font-display text-xl font-extrabold text-foreground">Private Paystack fallback</h2>
+        <p className="mt-1 text-sm leading-relaxed text-foreground/80">
+          This fixed-price link does not follow the sale price and payments through it will not be recorded in this
+          sales dashboard. Use it only when manually arranging a payment.
+        </p>
+      </div>
+      <a
+        href={fallbackPaymentUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="inline-flex w-fit items-center justify-center rounded-full bg-foreground px-5 py-2.5 text-sm font-bold text-background"
+      >
+        Open Paystack payment page
+      </a>
+    </aside>
+  ) : null
+
   if (error || !summary) {
     return (
-      <div className="rounded-2xl border border-destructive/40 bg-destructive/10 p-6 text-sm font-medium text-destructive">
-        {error ?? 'Could not load AI Animation Starter sales data.'}
-      </div>
+      <section className="flex flex-col gap-6">
+        {fallbackPayment}
+        <div className="rounded-2xl border border-destructive/40 bg-destructive/10 p-6 text-sm font-medium text-destructive">
+          {error ?? 'Could not load AI Animation Starter sales data.'}
+        </div>
+      </section>
     )
   }
 
   return (
     <section aria-label="AI Animation Starter sales and UTM tracking" className="flex flex-col gap-8">
+      {fallbackPayment}
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
         <div className="rounded-2xl border border-border bg-card p-5">
           <p className="text-xs font-bold tracking-wider text-muted-foreground uppercase">Confirmed buyers</p>

@@ -5,6 +5,7 @@ import { StudioLoginForm } from '@/components/studio-login-form'
 import { buttonVariants } from '@/components/ui/button'
 import { listStudioThreads, studioThreadsLoadErrorMessage } from '@/lib/ask-threads'
 import { getStudioSalesSummary } from '@/lib/flash-sale-db'
+import { getPaystackFallbackPaymentUrl } from '@/lib/paystack'
 import { getStudioAdmin, isStudioConfigured } from '@/lib/studio-auth'
 import { cn } from '@/lib/utils'
 
@@ -50,6 +51,7 @@ export default async function StudioPage() {
         threadsError={!threadsRes.ok ? studioThreadsLoadErrorMessage(threadsRes) : null}
         salesSummary={salesRes.ok ? salesRes.summary : null}
         salesError={!salesRes.ok ? salesRes.message : null}
+        fallbackPaymentUrl={getPaystackFallbackPaymentUrl()}
       />
     </main>
   )

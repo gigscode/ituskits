@@ -13,6 +13,7 @@ type StudioDashboardProps = {
   threadsError: string | null
   salesSummary: StudioSalesSummary | null
   salesError: string | null
+  fallbackPaymentUrl: string | null
 }
 
 export function StudioDashboard({
@@ -21,6 +22,7 @@ export function StudioDashboard({
   threadsError,
   salesSummary,
   salesError,
+  fallbackPaymentUrl,
 }: StudioDashboardProps) {
   const [tab, setTab] = useState<'inbox' | 'sales'>('inbox')
 
@@ -60,7 +62,11 @@ export function StudioDashboard({
       {tab === 'inbox' ? (
         <StudioInbox adminEmail={adminEmail} initialThreads={initialThreads} loadError={threadsError} />
       ) : (
-        <StudioSalesPanel summary={salesSummary} error={salesError} />
+        <StudioSalesPanel
+          summary={salesSummary}
+          error={salesError}
+          fallbackPaymentUrl={fallbackPaymentUrl}
+        />
       )}
     </div>
   )

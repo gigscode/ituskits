@@ -44,11 +44,12 @@ function pad2(n: number): string {
 }
 
 const learnBullets = [
-  'Build consistent 2D characters and environments with AI',
-  'Turn a script into short animated scenes',
-  'Write stories with a strong hook, emotion, and a twist',
-  'Edit, add subtitles, and post for each platform',
-  'Where and how creators and freelancers find paid work',
+  'Create consistent characters, backgrounds, and scenes for 2D animation',
+  'Build 3D animated characters and scenes with accessible AI tools',
+  'Develop story ideas, scripts, storyboards, and attention-grabbing hooks',
+  'Create and edit short-form videos with voiceover, subtitles, and sound',
+  'Plan social media content for different platforms, posting schedules, and audience growth',
+  'Build a portfolio and explore creator and freelance opportunities',
 ]
 
 const journeySteps = [
